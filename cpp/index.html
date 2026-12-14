@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17463e"><title>C++ 期末复习 · 自测与要点</title>
+<style>
+:root{--ink:#18332f;--muted:#536963;--paper:#f7f6f0;--card:#fffefa;--green:#16564a;--rule:#d6dfd6;--mint:#e5f1e8;--orange:#854022;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;color-scheme:light}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit;color:inherit}button,select,summary,label.option{cursor:pointer}button,select,input[type=search]{border:1px solid #b9c9c0;border-radius:.55rem;background:var(--card);padding:.45rem .8rem;min-height:42px}a{color:var(--green)}:focus-visible{outline:3px solid #c56830;outline-offset:3px}[hidden]{display:none!important}
+header{background:#17463e;color:#fffdf3}.wrap{width:min(100% - 2rem,960px);margin:auto}.heading{padding:2.3rem 0 1.7rem}h1{font-size:clamp(2rem,6vw,3.65rem);letter-spacing:-.05em;line-height:1.15;margin:.25rem 0 .5rem}h1 span{font-family:Georgia,serif;color:#fae3aa;letter-spacing:-.07em;margin-right:.15em}.heading p{margin:.4rem 0 0;color:#dbe9de}.course-link{color:#e6eee7;font-size:.83rem}.tabs{background:#fffefa;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:3}.tabs .wrap{display:flex;gap:1.5rem}.tabs a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:52px;border-bottom:3px solid transparent;font-weight:650;color:var(--muted)}.tabs a[aria-current=page]{border-color:var(--green);color:var(--green)}
+main{padding:1.25rem 0 3rem}.tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-bottom:.75rem}.tools input{flex:1 1 14rem;min-width:0}.counter{font-size:.86rem;color:var(--muted);margin:.4rem 0 1rem}.card,.note-section,.appendix{background:var(--card);border:1px solid var(--rule);border-radius:1rem;margin-bottom:1rem;padding:clamp(1rem,3vw,2rem);min-width:0;scroll-margin-top:68px}.meta{display:flex;gap:.65rem;align-items:center;color:var(--muted);font-size:.82rem}.meta>span,.reason-key{display:inline-block;color:#16564a;background:var(--mint);font-weight:700;border-radius:.35rem;padding:.12rem .48rem}.meta b{font-weight:500}.meta em{margin-left:auto;color:var(--orange);font-style:normal}.card h2,.note-section h2{margin:.6rem 0 .8rem;line-height:1.37;font-size:clamp(1.18rem,3vw,1.6rem)}.card h3,.note-section h3{font-size:1.04rem;margin:1.4rem 0 .4rem}.prose,.note-section{overflow-wrap:anywhere}.prose p,.note-section p{margin:.55rem 0}.prose ul,.prose ol{padding-left:1.5rem}.prose li+li{margin:.32rem 0}.prose code,.note-section code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.93em;background:#edf1e9;padding:.08em .24em;border-radius:.25em}.prose pre{background:#172f2c;color:#f4f6e8;border-radius:.65rem;overflow-x:auto;padding:1rem;line-height:1.6;font-size:.86rem;tab-size:4}.prose pre code{padding:0;background:transparent;font-size:inherit;color:inherit;white-space:pre}.prose table,.note-section table{border-collapse:collapse;width:100%;margin:.65rem 0;font-size:.92rem}.prose td,.prose th,.note-section td,.note-section th{border:1px solid var(--rule);padding:.5rem;text-align:left;vertical-align:top}.prose th,.note-section th{background:#edf1e9}
+fieldset{border:0;padding:0;margin:1rem 0;min-width:0;display:grid;gap:.4rem}.option{border:1px solid var(--rule);border-radius:.55rem;padding:.55rem .75rem;display:flex;align-items:baseline;gap:.55rem;min-height:44px;overflow-wrap:anywhere}.option:has(input:checked){background:var(--mint);border-color:#438373}.option input{accent-color:var(--green);margin:0}.option b{color:var(--green);margin-right:.4rem}.entry{display:block;font-size:.87rem;font-weight:650;margin:.9rem 0 .3rem}textarea{display:block;width:100%;padding:.7rem;border:1px solid #b9c9c0;border-radius:.55rem;background:#fffefa;resize:vertical;font-family:ui-monospace,monospace;font-size:1rem}.check{background:var(--green);color:white;border-color:var(--green)}.actions,.self{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin:.85rem 0}.actions output{color:var(--green);font-size:.9rem}.solution{border-top:1px solid var(--rule);margin-top:1rem}.solution summary,.appendix summary{padding:.7rem 0;color:var(--green);font-weight:700;min-height:44px}.solved{padding-top:.1rem}.reasons{list-style:none;padding:0!important}.reasons li{display:flex;align-items:baseline;gap:.75rem;padding:.45rem 0;border-bottom:1px solid var(--rule)}.reasons b{color:var(--green)}.related,.notice a{display:block;width:fit-content;margin-top:.8rem;font-size:.9rem}.notice{background:#fcf3dd;border-left:3px solid #be8430;padding:.7rem .9rem;margin:.7rem 0}.self{background:var(--mint);padding:.6rem;border-radius:.5rem}.self span{font-size:.88rem}
+.reader-intro{margin:.3rem 0 1rem;color:var(--muted)}.note-section h2{padding-bottom:.65rem;border-bottom:1px solid var(--rule)}.note-section mark{color:#1b261c;background:#ff0;box-decoration-break:clone;-webkit-box-decoration-break:clone}.note-section mark code{background:transparent}.note-section p.bullet{padding-left:1.15rem;position:relative}.bullet:before{content:"•";position:absolute;left:.17rem;color:#526a5a}.note-section a{overflow-wrap:anywhere}.table-scroll{overflow:auto}.empty{color:var(--muted)}.sr{position:absolute;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+@media(max-width:550px){.wrap{width:calc(100% - 1.25rem)}.heading{padding:1.4rem .35rem}.tabs .wrap{gap:0}.tabs a{flex:1;min-height:49px}.tools select{max-width:100%}.tools input{flex-basis:100%}.card,.note-section{border-radius:.8rem}.card h2{margin-top:.55rem}.note-section{line-height:1.8}.tools select,.tools input{font-size:16px}}
+</style></head><body>
+<header><div class="wrap heading"><a class="course-link" href="https://emily-xf.github.io/network-review-2026/">计算机网络复习题库 ↗</a><h1><span>C++</span> 期末复习</h1><p>21 道期末练习 · 4 道面向对象编程题 · 课程要点原文</p></div></header>
+<nav class="tabs" aria-label="复习模块"><div class="wrap"><a href="#exam" aria-current="page">期末练习</a><a href="#oop">面向对象四题</a><a href="#notes">C++ 要点</a></div></nav>
+<main class="wrap"><div id="quiz-tools" class="tools"><input id="search" type="search" aria-label="搜索本组题目" placeholder="搜索本组题目、代码或知识点"><select id="filter" aria-label="筛选题目"><option value="all">全部题目</option><option value="new">未作答</option><option value="retry">待复习</option><option value="ok">已掌握</option></select><button id="conceal">收起解析</button></div>
+<p class="counter" id="count" role="status"></p><p id="empty" class="empty" hidden>没有符合条件的题目。</p>
+<section id="exam" aria-label="期末练习"><article class="card" id="q1" data-kind="choice" data-key="A">
+<div class="meta"><span>单选</span><b>期末练习 · 01</b><em class="state"></em></div><h2>inline 关键字的主要目的</h2>
+<div class="prose prompt"><p>在 C++ 中，使用 inline 关键字声明函数的主要目的是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q1" value="A"><span><b>A</b> 建议编译器将函数体在调用处展开，以减少函数调用的开销</span></label><label class="option"><input type="radio" name="q1" value="B"><span><b>B</b> 强制函数只能返回内联类型的数据，不允许返回对象</span></label><label class="option"><input type="radio" name="q1" value="C"><span><b>C</b> 提高函数的执行优先级，使其比普通函数优先调用</span></label><label class="option"><input type="radio" name="q1" value="D"><span><b>D</b> 限定该函数只能在定义它的源文件中被调用</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>A · 建议编译器将函数体在调用处展开，以减少函数调用的开销</p><h3>解题思路</h3><ul>
+<li><code>inline</code>（内联函数）的核心作用是向编译器发出建议（非强制），希望编译器将函数体直接展开在调用处，省去压栈、跳转等开销，适合代码量小且频繁调用的函数。</li>
+<li>B 选项：返回值类型无限制。</li>
+<li>C 选项：不存在&quot;执行优先级&quot;的概念。</li>
+<li>D 选项：内部链接（仅限本文件）是 <code>static</code> 关键字的作用。</li>
+</ul><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>内联展开可能省下调用开销，实际是否展开由编译器决定。inline 还允许满足单一定义规则的相同定义出现在多个翻译单元中。</span></li><li><b>B</b><span>函数返回类型与 inline 无关。内联函数同样可以返回对象、引用或 void。</span></li><li><b>C</b><span>C++ 没有因 inline 而获得的执行优先级，调用次序仍由程序决定。</span></li><li><b>D</b><span>文件作用域的 static 函数具有内部链接。inline 本身不要求函数仅在一个源文件中可见。</span></li></ul><a class="related" href="#note-5">相关要点 · 3.1 类 Class ↗</a></div></details></article><article class="card" id="q2" data-kind="choice" data-key="C">
+<div class="meta"><span>单选</span><b>期末练习 · 02</b><em class="state"></em></div><h2>适合使用 inline 优化的场景</h2>
+<div class="prose prompt"><p>下列哪种场景最适合使用 inline 内联函数来优化程序性能？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q2" value="A"><span><b>A</b> 函数需要递归调用自身</span></label><label class="option"><input type="radio" name="q2" value="B"><span><b>B</b> 函数体包含大量循环和复杂分支，执行时间很长</span></label><label class="option"><input type="radio" name="q2" value="C"><span><b>C</b> 函数体很短、只做简单计算，且被频繁调用</span></label><label class="option"><input type="radio" name="q2" value="D"><span><b>D</b> 函数体很大，需要在多个源文件之间共享调用</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>C · 函数体很短、只做简单计算，且被频繁调用</p><h3>解题思路</h3><ul>
+<li>内联函数旨在消除函数调用的微小开销。如果函数体很大，展开会导致目标代码急剧膨胀，反而降低效率。因此只适合短小且频繁调用的函数。</li>
+<li>递归函数（A）由于深度未知，通常会被编译器忽略内联请求。</li>
+</ul><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>递归深度可能在运行时才能确定，编译器即使内联部分调用，也不能据此消除所有递归调用。</span></li><li><b>B</b><span>长循环和复杂分支的耗时主要在函数体内，重复展开还会增加代码体积。</span></li><li><b>C</b><span>一个频繁调用的小型取值或计算函数，调用成本相对明显，适合作为展开候选。</span></li><li><b>D</b><span>多个源文件共享定义涉及链接规则；函数很大这一条件并不能说明展开会改善性能。</span></li></ul><a class="related" href="#note-5">相关要点 · 3.1 类 Class ↗</a></div></details></article><article class="card" id="q3" data-kind="choice" data-key="C">
+<div class="meta"><span>单选</span><b>期末练习 · 03</b><em class="state"></em></div><h2>对象和指针访问成员的方式</h2>
+<div class="prose prompt"><p>在 C++ 中，若已有一个类对象 obj 和一个指向该对象的指针 p，下列访问成员的方式正确的是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q3" value="A"><span><b>A</b> 对象和指针都只能用箭头访问成员，不能使用点号</span></label><label class="option"><input type="radio" name="q3" value="B"><span><b>B</b> 对象 obj 用 p-&gt;x 访问成员，指针 p 用 obj.x 访问成员</span></label><label class="option"><input type="radio" name="q3" value="C"><span><b>C</b> 对象 obj 用 obj.x 访问成员，指针 p 用 p-&gt;x 访问成员</span></label><label class="option"><input type="radio" name="q3" value="D"><span><b>D</b> 对象和指针都只能用点号访问成员，不能使用箭头</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>C · 对象 obj 用 obj.x 访问成员，指针 p 用 p-&gt;x 访问成员</p><h3>解题思路</h3><ul>
+<li>标准语法：对象实例用点号（<code>.</code>）访问成员；指针用箭头（<code>-&gt;</code>）访问成员（等价于 <code>(*p).x</code>）。</li>
+</ul><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>点号用于对象，普通指针才通过箭头访问所指对象的成员。</span></li><li><b>B</b><span>p-&gt;x 和 obj.x 各自是有效表达式，但选项把它们与所说的变量对调了。</span></li><li><b>C</b><span>obj.x 直接访问对象；p-&gt;x 等价于 (*p).x。使用指针的前提是它指向有效对象。</span></li><li><b>D</b><span>直接写 p.x 会尝试在指针本身上查找成员。先解引用，才可对所得对象用点号。</span></li></ul><a class="related" href="#note-9">相关要点 · 4.2 对象指针与 this 指针 ↗</a></div></details></article><article class="card" id="q4" data-kind="choice" data-key="B">
+<div class="meta"><span>单选</span><b>期末练习 · 04</b><em class="state"></em></div><h2>析构函数的作用</h2>
+<div class="prose prompt"><p>在 C++ 中，关于析构函数作用的说法，正确的是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q4" value="A"><span><b>A</b> 析构函数在对象创建时被调用，用于初始化数据成员</span></label><label class="option"><input type="radio" name="q4" value="B"><span><b>B</b> 析构函数在对象生命周期结束时自动调用，用于清理对象占用的资源</span></label><label class="option"><input type="radio" name="q4" value="C"><span><b>C</b> 析构函数必须由程序员在对象使用结束后显式调用</span></label><label class="option"><input type="radio" name="q4" value="D"><span><b>D</b> 析构函数的作用是为新对象分配存储空间</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>B · 析构函数在对象生命周期结束时自动调用，用于清理对象占用的资源</p><h3>解题思路</h3><ul>
+<li>析构函数（<code>~ClassName()</code>）在对象销毁时自动调用，用于释放资源（如内存、文件句柄）。</li>
+<li>A 选项是构造函数的作用；C 选项错误，通常是自动调用；D 选项是 <code>new</code> 或内存分配器的职责。</li>
+</ul><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>创建对象时负责初始化的是构造函数。</span></li><li><b>B</b><span>局部对象离开作用域时会析构，文件流等资源可借析构自动清理。动态对象也需要恰当的所有权管理。</span></li><li><b>C</b><span>普通局部对象无需手动调用析构函数。重复析构同一对象还会造成生命周期错误。</span></li><li><b>D</b><span>存储分配和对象初始化是不同步骤，析构函数负责已构造对象的清理。</span></li></ul><a class="related" href="#note-6">相关要点 · 3.2 构造函数与析构函数 Constructors &amp; Destructors ↗</a></div></details></article><article class="card" id="q5" data-kind="choice" data-key="C">
+<div class="meta"><span>单选</span><b>期末练习 · 05</b><em class="state"></em></div><h2>friend（友元）机制的作用</h2>
+<div class="prose prompt"><p>在 C++ 中，friend（友元）机制的作用是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q5" value="A"><span><b>A</b> 让本类的成员函数访问其他类的私有成员</span></label><label class="option"><input type="radio" name="q5" value="B"><span><b>B</b> 把类的成员不加区分地对外公开</span></label><label class="option"><input type="radio" name="q5" value="C"><span><b>C</b> 让被声明为友元的函数或类能够访问本类的 private、protected 成员</span></label><label class="option"><input type="radio" name="q5" value="D"><span><b>D</b> 让一个类继承另一个类的成员</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>C · 让被声明为友元的函数或类能够访问本类的 private、protected 成员</p><h3>解题思路</h3><ul>
+<li>友元机制打破了类的封装，允许特定的外部函数或类（友元）访问本类的私有和保护成员。</li>
+<li>友元关系是单向的，且不能被继承。</li>
+</ul><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>决定授权的是拥有私有成员的类。A 不能单方面让自己获得访问 B 私有成员的权限。</span></li><li><b>B</b><span>访问仅授予被点名的友元，其余调用方仍受 private 和 protected 限制。</span></li><li><b>C</b><span>A 声明 friend class B 后，B 的成员函数可访问 A 的非公有成员。反方向须另行授权。</span></li><li><b>D</b><span>继承由派生类声明中的基类列表表达，friend 不会建立基类和派生类关系。</span></li></ul><a class="related" href="#note-7">相关要点 · 3.3 友元函数与友元类 Friend ↗</a></div></details></article><article class="card" id="q6" data-kind="choice" data-key="D">
+<div class="meta"><span>单选</span><b>期末练习 · 06</b><em class="state"></em></div><h2>this 指针的概念</h2>
+<div class="prose prompt"><p>在 C++ 成员函数中，关于 this 指针的说法，正确的是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q6" value="A"><span><b>A</b> 指向当前对象的基类子对象，用于实现继承</span></label><label class="option"><input type="radio" name="q6" value="B"><span><b>B</b> 指向成员函数所在的内存地址，用于调用函数</span></label><label class="option"><input type="radio" name="q6" value="C"><span><b>C</b> 指向类的静态成员，供所有对象共享访问</span></label><label class="option"><input type="radio" name="q6" value="D"><span><b>D</b> 存放当前对象的地址，指向正在调用该成员函数的对象</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>D · 存放当前对象的地址，指向正在调用该成员函数的对象</p><h3>解题思路</h3><p>非静态成员函数中的 <code>this</code> 指向本次调用所对应的对象。例如在成员函数里，<code>this-&gt;area()</code> 可以调用当前对象的成员函数。</p><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>在派生类自己的非静态成员函数中，this 指向该类的当前对象；继承不能概括 this 的含义。</span></li><li><b>B</b><span>this 是对象指针，函数代码的地址与正在操作哪个对象是两回事。</span></li><li><b>C</b><span>静态成员属于类，静态成员函数没有隐含的 this。</span></li><li><b>D</b><span>对 a.f() 和 b.f() 两次调用，同一份成员函数代码通过各自的 this 区分当前操作 a 还是 b。</span></li></ul><a class="related" href="#note-9">相关要点 · 4.2 对象指针与 this 指针 ↗</a></div></details></article><article class="card" id="q7" data-kind="choice" data-key="C">
+<div class="meta"><span>单选</span><b>期末练习 · 07</b><em class="state"></em></div><h2>面向对象程序设计的三个重要特征</h2>
+<div class="prose prompt"><p>面向对象程序设计的三个重要特征是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q7" value="A"><span><b>A</b> 类、对象、指针</span></label><label class="option"><input type="radio" name="q7" value="B"><span><b>B</b> 编译、链接、运行</span></label><label class="option"><input type="radio" name="q7" value="C"><span><b>C</b> 封装、继承、多态</span></label><label class="option"><input type="radio" name="q7" value="D"><span><b>D</b> 重载、覆盖、隐藏</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>C · 封装、继承、多态</p><h3>解题思路</h3><ul>
+<li>封装（Encapsulation）、继承（Inheritance）、多态（Polymorphism）是 OOP 的三大核心特性。</li>
+</ul><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>类和对象是基本概念，指针是语言工具，三者未概括 OOP 的设计特征。</span></li><li><b>B</b><span>这是程序构建与执行的阶段，过程式程序同样经历这些阶段。</span></li><li><b>C</b><span>封装控制状态的访问，继承复用和扩展基类，多态让同一接口根据对象类型执行不同实现。</span></li><li><b>D</b><span>重载、覆盖、隐藏是名字查找或函数调用中的机制，只覆盖面向对象知识的一部分。</span></li></ul><a class="related" href="#note-1">相关要点 · 1. 面向对象三大特性 ↗</a></div></details></article><article class="card" id="q8" data-kind="choice" data-key="B">
+<div class="meta"><span>单选</span><b>期末练习 · 08</b><em class="state"></em></div><h2>运算符重载的主要作用</h2>
+<div class="prose prompt"><p>在 C++ 中，运算符重载的主要作用是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q8" value="A"><span><b>A</b> 给系统预定义的基本数据类型增加新的运算符</span></label><label class="option"><input type="radio" name="q8" value="B"><span><b>B</b> 让已有的运算符能够用于自定义类对象，使对象之间的运算写法更符合习惯</span></label><label class="option"><input type="radio" name="q8" value="C"><span><b>C</b> 替代类的成员函数，减少代码量</span></label><label class="option"><input type="radio" name="q8" value="D"><span><b>D</b> 提高程序的运行速度，让运算符执行得更快</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>B · 让已有的运算符能够用于自定义类对象，使对象之间的运算写法更符合习惯</p><h3>解题思路</h3><ul>
+<li>运算符重载的目的是让自定义类型（如复数类、字符串类）也能使用 <code>+</code>、<code>-</code> 等运算符，提高代码可读性，其本质是函数调用，不能发明新运算符或提高运行速度。</li>
+</ul><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>不能自创新运算符，也不能仅为两个内置类型重新定义原有运算。</span></li><li><b>B</b><span>为 Complex 定义 operator+ 后，可用 z1 + z2 表达复数加法，同时保留既有优先级和操作数个数。</span></li><li><b>C</b><span>运算符函数本身可以是成员函数，也可以是非成员函数，目的在于表达自然的操作语义。</span></li><li><b>D</b><span>语法更直观不保证运行更快，性能取决于实现与优化。</span></li></ul><a class="related" href="#note-11">相关要点 · 5.1 运算符重载入门 ↗</a></div></details></article><article class="card" id="q9" data-kind="choice" data-key="D">
+<div class="meta"><span>单选</span><b>期末练习 · 09</b><em class="state"></em></div><h2>派生类构造函数的初始化</h2>
+<div class="prose prompt"><p>已有基类 Worker 和派生类 Intern，下列构造函数的写法最合适的是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q9" value="A"><span><b>A</b> <code>Intern(string c) : id(c) {}</code></span></label><label class="option"><input type="radio" name="q9" value="B"><span><b>B</b> <code>Intern(string a) : Worker(a, a) {}</code></span></label><label class="option"><input type="radio" name="q9" value="C"><span><b>C</b> <code>Intern(string a, string b, string c, string d) : Worker(a, b), id(c) {}</code></span></label><label class="option"><input type="radio" name="q9" value="D"><span><b>D</b> <code>Intern(string a, string b, string c) : Worker(a, b), id(c) {}</code></span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>D · <code>Intern(string a, string b, string c) : Worker(a, b), id(c) {}</code></p><h3>解题思路</h3><ul>
+<li>派生类构造函数必须通过初始化列表显式调用基类的构造函数（因为基类没有默认构造），并且同时初始化自己新增的成员变量，语法格式为 <code>派生类名(参数) : 基类名(参数), 成员变量(参数) {}</code>。</li>
+</ul><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>若 Worker 没有可用的默认构造函数，仅初始化 id 会导致基类子对象无法构造。</span></li><li><b>B</b><span>Worker(a,a) 重用了同一实参，并未把独立信息传给新增的 id，不能满足原解析预设的初始化要求。</span></li><li><b>C</b><span>若参数类型等条件满足，这段声明可以合法；形参 d 未用，接口多要求一项输入。</span></li><li><b>D</b><span>按原解析假设，a、b 传给 Worker，c 初始化派生类 id，形参数量恰好。题干未给完整类定义，应按“最合适”选择。</span></li></ul><a class="related" href="#note-16">相关要点 · 6.1 继承 Inheritance ↗</a></div></details></article><article class="card" id="q10" data-kind="choice" data-key="B">
+<div class="meta"><span>单选</span><b>期末练习 · 10</b><em class="state"></em></div><h2>关于多态的说法</h2>
+<div class="prose prompt"><p>在 C++ 中，关于多态的说法，正确的是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q10" value="A"><span><b>A</b> 多态是指一个类里定义了多个同名的重载函数</span></label><label class="option"><input type="radio" name="q10" value="B"><span><b>B</b> 同一个函数名在不同对象上调用时表现出不同的行为</span></label><label class="option"><input type="radio" name="q10" value="C"><span><b>C</b> 两个不同的类各自定义了同名函数，就构成多态</span></label><label class="option"><input type="radio" name="q10" value="D"><span><b>D</b> 只要两个类之间有继承关系，就已经构成多态</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>B · 同一个函数名在不同对象上调用时表现出不同的行为</p><h3>解题思路</h3><p>题目考查运行时多态。通过基类引用或指针调用虚函数时，按实际对象类型选择最终覆盖函数。重载则在编译时选择。</p><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>同名不同参数的重载常称静态多态；本题的选项对照指向面向对象的运行时多态。</span></li><li><b>B</b><span>通过基类引用或指针调用虚函数时，同一接口能按实际对象类型分派到不同实现。</span></li><li><b>C</b><span>两个无关类碰巧使用同一函数名，不能单凭这一点建立虚函数动态分派。</span></li><li><b>D</b><span>仅有继承仍可能静态绑定；要观察不同动态行为，还需相应的虚函数覆盖及调用情境。</span></li></ul><a class="related" href="#note-17">相关要点 · 6.2 多态与虚函数 Polymorphism ↗</a></div></details></article><article class="card" id="q11" data-kind="choice" data-key="A">
+<div class="meta"><span>单选</span><b>期末练习 · 11</b><em class="state"></em></div><h2>函数模板和类模板的用途</h2>
+<div class="prose prompt"><p>关于函数模板和类模板的用途，下列说法正确的是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q11" value="A"><span><b>A</b> 函数模板用于把一段逻辑套用到多种类型的数据上</span></label><label class="option"><input type="radio" name="q11" value="B"><span><b>B</b> 类模板把多个已有对象整合到一个新对象中，统一操作这些对象以简化代码</span></label><label class="option"><input type="radio" name="q11" value="C"><span><b>C</b> 函数模板必须在程序运行时根据输入数据动态生成，编译阶段不参与处理</span></label><label class="option"><input type="radio" name="q11" value="D"><span><b>D</b> 类模板通过类似宏定义的文本替换，在预处理阶段把代码直接替换成对应类型的版本</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>A · 函数模板用于把一段逻辑套用到多种类型的数据上</p><h3>解题思路</h3><ul>
+<li>模板是泛型编程的基础，函数模板允许同一段逻辑处理不同类型的数据。</li>
+<li>B 选项描述的是组合模式；C 选项错误，模板实例化发生在编译期；D 选项错误，模板不是简单的宏替换。</li>
+</ul><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>例如同一个比较函数模板可以用于 int 或 double，具体类型要满足模板中所用的操作。</span></li><li><b>B</b><span>把其他对象作为成员属于组合。类模板用于描述一族参数化的类。</span></li><li><b>C</b><span>模板实例化属于翻译过程，运行时读入一个值不会自动生成任意新的类型版本。</span></li><li><b>D</b><span>模板遵循作用域与类型检查规则，预处理宏做的是文本替换。</span></li></ul><a class="related" href="#note-18">相关要点 · 6.3 模板 template ↗</a></div></details></article><article class="card" id="q12" data-kind="choice" data-key="D">
+<div class="meta"><span>单选</span><b>期末练习 · 12</b><em class="state"></em></div><h2>ios 格式成员函数的功能</h2>
+<div class="prose prompt"><p>下列 ios 格式成员函数与其作用的对应，正确的是？</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q12" value="A"><span><b>A</b> <code>precision()</code> 设置输出字段大小</span></label><label class="option"><input type="radio" name="q12" value="B"><span><b>B</b> <code>setf()</code> 清除指定格式标志</span></label><label class="option"><input type="radio" name="q12" value="C"><span><b>C</b> <code>fill()</code> 设置浮点小数位数</span></label><label class="option"><input type="radio" name="q12" value="D"><span><b>D</b> <code>width()</code> 设置输出字段大小</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>D · <code>width()</code> 设置输出字段大小</p><h3>解题思路</h3><p>带参数的 width(n)、precision(n)、fill(c) 分别设置字段宽度、精度、填充字符；无参调用可读取当前值。setf 设置标志，unsetf 清除标志。</p><h3>逐项辨析</h3><ul class="reasons"><li><b>A</b><span>precision(n) 控制精度。默认浮点格式通常按有效数字计，配合 fixed 才按小数位数计。</span></li><li><b>B</b><span>setf 设置格式标志，清除标志使用 unsetf。</span></li><li><b>C</b><span>fill(c) 设置字段不足宽度时用的填充字符，例如用字符 0 补位。</span></li><li><b>D</b><span>按题意 width(n) 设置下一次相应格式化输出的最小字段宽度；无参 width() 查询当前值，过宽的内容不会被截断。</span></li></ul><a class="related" href="#note-19">相关要点 · 6.4 输入输出格式控制（ios 成员函数） ↗</a></div></details></article><article class="card" id="q13" data-kind="judge" data-key="A">
+<div class="meta"><span>判断</span><b>期末练习 · 13</b><em class="state"></em></div><h2>模板参数关键字</h2>
+<div class="prose prompt"><p>模板声明模板参数时，既可以用 typename 关键字，也可以用 class 关键字。</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q13" value="A"><span><b>A</b> 对</span></label><label class="option"><input type="radio" name="q13" value="B"><span><b>B</b> 错</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>A 对</p><h3>判断依据</h3><ul>
+<li>在绝大多数情况下，<code>template &lt;typename T&gt;</code> 和 <code>template &lt;class T&gt;</code> 是等价的。<code>typename</code> 是为了消除 <code>class</code> 容易让人误解为只能传递类类型的歧义而引入的。</li>
+</ul><h3>再想一步</h3><p>这里限定为类型模板形参。非类型形参如 template<int N> 使用相应的值类型。</p><a class="related" href="#note-18">相关要点 · 6.3 模板 template ↗</a></div></details></article><article class="card" id="q14" data-kind="judge" data-key="A">
+<div class="meta"><span>判断</span><b>期末练习 · 14</b><em class="state"></em></div><h2>友元关系的单向性</h2>
+<div class="prose prompt"><p>在类 A 中把类 B 声明为友元后，类 B 也自动成为类 A 的友元。</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q14" value="A"><span><b>A</b> 对</span></label><label class="option"><input type="radio" name="q14" value="B"><span><b>B</b> 错</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>按原题字面</h3><p><strong>A · 对。</strong> 在 A 中写 <code>friend class B;</code>，正是把 B 声明为 A 的友元。题干后半句重复了同一方向。</p><aside class="notice">原资料答案为“B 错”，其解析针对的是另一句话：“A 也自动成为 B 的友元”。这一反向命题才是错的。<a href="https://eel.is/c++draft/class.friend">C++ 标准草案 · 友元</a></aside><a class="related" href="#note-7">相关要点 · 3.3 友元函数与友元类 Friend ↗</a></div></details></article><article class="card" id="q15" data-kind="judge" data-key="A">
+<div class="meta"><span>判断</span><b>期末练习 · 15</b><em class="state"></em></div><h2>静态数据成员的共享性</h2>
+<div class="prose prompt"><p>同一个类创建的所有对象共享同一份静态数据成员。</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q15" value="A"><span><b>A</b> 对</span></label><label class="option"><input type="radio" name="q15" value="B"><span><b>B</b> 错</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>A 对</p><h3>判断依据</h3><ul>
+<li>静态数据成员属于类本身，而不属于具体的对象。它在内存中只有一份拷贝，被该类的所有对象共享。</li>
+</ul><h3>再想一步</h3><p>例如计数器从 2 自增为 3 后，通过任何同类对象查询都会读到 3。</p><a class="related" href="#note-10">相关要点 · 4.3 静态成员 static ↗</a></div></details></article><article class="card" id="q16" data-kind="judge" data-key="B">
+<div class="meta"><span>判断</span><b>期末练习 · 16</b><em class="state"></em></div><h2>静态成员函数与 this 指针</h2>
+<div class="prose prompt"><p>静态成员函数内部同样包含 this 指针。</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q16" value="A"><span><b>A</b> 对</span></label><label class="option"><input type="radio" name="q16" value="B"><span><b>B</b> 错</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>B 错</p><h3>判断依据</h3><ul>
+<li>静态成员函数不与任何对象实例绑定，它无法访问非静态成员，因此编译器不会向其传递 <code>this</code> 指针。</li>
+</ul><h3>再想一步</h3><p>静态成员函数仍可通过显式传入的对象或引用访问非静态成员，只是没有隐含的当前对象。</p><a class="related" href="#note-10">相关要点 · 4.3 静态成员 static ↗</a></div></details></article><article class="card" id="q17" data-kind="judge" data-key="A">
+<div class="meta"><span>判断</span><b>期末练习 · 17</b><em class="state"></em></div><h2>构造函数的基本特征</h2>
+<div class="prose prompt"><p>构造函数在对象创建时自动调用，声明时不写返回值类型。</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q17" value="A"><span><b>A</b> 对</span></label><label class="option"><input type="radio" name="q17" value="B"><span><b>B</b> 错</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>A 对</p><h3>判断依据</h3><ul>
+<li>构造函数名与类名相同，在创建对象时自动调用。语法规定其不能声明任何返回值类型（连 <code>void</code> 也不能写）。</li>
+</ul><h3>再想一步</h3><p>Student() 是构造函数。写成 void Student() 不能声明一个合法的构造函数。</p><a class="related" href="#note-6">相关要点 · 3.2 构造函数与析构函数 Constructors &amp; Destructors ↗</a></div></details></article><article class="card" id="q18" data-kind="judge" data-key="A">
+<div class="meta"><span>判断</span><b>期末练习 · 18</b><em class="state"></em></div><h2>cin 与 cout 的运算符</h2>
+<div class="prose prompt"><p>cin 用 &gt;&gt; 读取输入，cout 用 &lt;&lt; 输出数据。</p></div><fieldset><legend class="sr">选择答案</legend><label class="option"><input type="radio" name="q18" value="A"><span><b>A</b> 对</span></label><label class="option"><input type="radio" name="q18" value="B"><span><b>B</b> 错</span></label></fieldset><div class="actions"><button class="check">核对答案</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考答案</h3><p>A 对</p><h3>判断依据</h3><ul>
+<li><code>&gt;&gt;</code> 是流提取运算符，用于从 <code>cin</code> 提取数据到变量；<code>&lt;&lt;</code> 是流插入运算符，用于将变量数据插入到 <code>cout</code> 中。</li>
+</ul><h3>再想一步</h3><p>可连续写 cin &gt;&gt; a &gt;&gt; b 或 cout &lt;&lt; a &lt;&lt; b，因为这些流操作会返回流的引用。</p><a class="related" href="#note-2">相关要点 · 2.1 程序结构 Program Structure ↗</a></div></details></article><article class="card" id="q19" data-kind="output" data-key="">
+<div class="meta"><span>代码阅读</span><b>期末练习 · 19</b><em class="state"></em></div><h2>Box 类指针操作</h2>
+<div class="prose prompt"><p>阅读代码，写出运行结果。</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+using namespace std;
+class Box {
+public:
+    int w;
+    int h;
+    Box(int a, int b) : w(a), h(b) {}
+    int area() { return w * h; }
+};
+int main() {
+    Box x(3, 4);
+    Box *p = &amp;x;
+    cout &lt;&lt; p-&gt;w &lt;&lt; &quot;*&quot; &lt;&lt; p-&gt;h &lt;&lt; endl;
+    cout &lt;&lt; p-&gt;area() &lt;&lt; endl;
+    p-&gt;w = 5;
+    cout &lt;&lt; p-&gt;area() &lt;&lt; endl;
+    return 0;
+}
+</code></pre></div><label class="entry" for="entry-q19">写下程序的三行输出</label><textarea id="entry-q19" spellcheck="false" rows="4"></textarea><div class="actions"><button class="check">核对输出</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>运行结果</h3><pre><code class="language-text">3*4
+12
+20
+</code></pre><h3>逐行推演</h3><ol>
+<li>创建对象 x，w=3, h=4。指针 p 指向 x。</li>
+<li>输出 p-&gt;w (3)、字符 <code>&quot;*&quot;</code>、p-&gt;h (4)，并换行。结果为 <code>3*4</code>。</li>
+<li>调用 area() 输出 3*4=12。</li>
+<li>通过指针修改 w=5，此时 h 仍为 4。</li>
+<li>再次调用 area() 输出 5*4=20。</li>
+</ol><a class="related" href="#note-9">相关要点 · 4.2 对象指针与 this 指针 ↗</a></div></details></article><article class="card" id="q20" data-kind="fix" data-key="">
+<div class="meta"><span>代码改错</span><b>期末练习 · 20</b><em class="state"></em></div><h2>Person 与 Student 继承代码改错</h2>
+<div class="prose prompt"><p>指出并修改以下代码中的错误，使其能正确编译运行。</p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+class Person {
+private:
+    string name;
+public:
+    Person(string n) : name(n) {}
+    void showName() { cout &lt;&lt; name; }
+};
+class Student : public Person {
+    int score;
+public:
+    Student(string n, Int s) : score(s) {}
+    void print() { cout &lt;&lt; name &lt;&lt; &quot; &quot; &lt;&lt; score &lt;&lt; endl; }
+};
+int main() {
+    const Student stu(&quot;Li&quot;, 88);
+    stu.print();
+    return 0;
+}
+</code></pre></div><label class="entry" for="entry-q20">写下你的代码或解题思路</label><textarea id="entry-q20" spellcheck="false" rows="4"></textarea><div class="actions"><button class="check">对照参考解答</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考改法</h3><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Person {
+protected: // 修改1：将 private 改为 protected
+    string name;
+public:
+    Person(string n) : name(n) {}
+    void showName() { cout &lt;&lt; name; }
+};
+
+class Student : public Person {
+    int score;
+public:
+    // 修改2：Int 改为小写 int
+    // 修改3：初始化列表中调用基类构造函数 Person(n)
+    Student(string n, int s) : Person(n), score(s) {}
+
+    // 修改4：添加 const 修饰符
+    void print() const { cout &lt;&lt; name &lt;&lt; &quot; &quot; &lt;&lt; score &lt;&lt; endl; }
+};
+
+int main() {
+    const Student stu(&quot;Li&quot;, 88);
+    stu.print();
+    return 0;
+}
+</code></pre><h3>核对四处修改</h3><ol>
+<li><strong>访问权限：</strong> 派生类 Student 需要访问 name，需将基类 Person 的 name 设为 protected。</li>
+<li><strong>关键字大小写：</strong> C++ 区分大小写，<code>Int</code> 必须改为 <code>int</code>。</li>
+<li><strong>基类初始化：</strong> 基类 Person 没有默认构造函数，派生类必须在初始化列表中调用 <code>Person(n)</code>。</li>
+<li><strong>const 成员函数：</strong> main 中定义的是 <code>const Student</code> 对象，只能调用被 const 修饰的成员函数，因此 <code>print()</code> 必须加上 const。</li>
+</ol><h3>保留封装的另一种写法</h3><p>也可以保留 <code>name</code> 的 private 权限，将 <code>showName()</code> 声明为 const，在 <code>Student::print() const</code> 中调用它。样例应输出 <code>Li 88</code>。</p><div class="self"><span>对照后自评</span><button data-rate="ok">已掌握</button><button data-rate="retry">再练一次</button></div><a class="related" href="#note-16">相关要点 · 6.1 继承 Inheritance ↗</a></div></details></article><article class="card" id="q21" data-kind="program" data-key="">
+<div class="meta"><span>编程</span><b>期末练习 · 21</b><em class="state"></em></div><h2>学生类的构造、析构与静态计数</h2>
+<div class="prose prompt"><ol>
+<li>私有成员：<code>string name</code>、<code>int score</code>。</li>
+<li>静态成员：<code>static int aliveCount</code>，记录存活对象个数。</li>
+<li>提供默认、带参、拷贝构造函数，每创建一个对象 <code>aliveCount++</code>。</li>
+<li>析构函数：<code>aliveCount--</code>，并输出该对象姓名和剩余存活数。</li>
+<li>成员函数 <code>print() const</code>：输出姓名、成绩和当前存活数。</li>
+<li>main 中读入姓名成绩，依次创建默认、带参、拷贝对象 s1、s2、s3，分别调用 <code>print()</code>，程序结束观察析构顺序。</li>
+</ol></div><label class="entry" for="entry-q21">写下你的代码或解题思路</label><textarea id="entry-q21" spellcheck="false" rows="4"></textarea><div class="actions"><button class="check">对照参考解答</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考实现</h3><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+class Student {
+private:
+    string name;
+    int score;
+    static int aliveCount; // 静态成员声明
+
+public:
+    // 默认构造函数
+    Student() : name(&quot;未命名&quot;), score(0) {
+        aliveCount++;
+    }
+
+    // 带参构造函数
+    Student(string n, int s) : name(n), score(s) {
+        aliveCount++;
+    }
+
+    // 拷贝构造函数
+    Student(const Student&amp; other) : name(other.name), score(other.score) {
+        aliveCount++;
+    }
+
+    // 析构函数
+    ~Student() {
+        aliveCount--;
+        cout &lt;&lt; &quot;析构对象: &quot; &lt;&lt; name &lt;&lt; &quot; 存活对象=&quot; &lt;&lt; aliveCount &lt;&lt; endl;
+    }
+
+    // const 成员函数
+    void print() const {
+        cout &lt;&lt; &quot;name=&quot; &lt;&lt; name &lt;&lt; &quot;,score=&quot; &lt;&lt; score &lt;&lt; &quot;,存活对象=&quot; &lt;&lt; aliveCount &lt;&lt; endl;
+    }
+};
+
+// 静态成员定义与初始化
+int Student::aliveCount = 0;
+
+int main() {
+    string inputName;
+    int inputScore;
+
+    if (cin &gt;&gt; inputName &gt;&gt; inputScore) {
+        Student s1;                          // 默认构造
+        Student s2(inputName, inputScore);   // 带参构造
+        Student s3(s2);                      // 拷贝构造
+
+        s1.print();
+        s2.print();
+        s3.print();
+    }
+
+    return 0;
+}
+</code></pre><h3>按生命周期核对</h3><ul>
+<li><strong>构造：</strong> 三个构造函数均执行 <code>aliveCount++</code>，确保创建对象时计数增加。</li>
+<li><strong>析构：</strong> 栈上对象离开作用域时（main 结束），按照后进先出（LIFO）原则逆序析构：<code>s3 -&gt; s2 -&gt; s1</code>，因此输出顺序与创建顺序相反。</li>
+<li><strong>静态成员：</strong> <code>static int aliveCount;</code> 在类内声明，必须在类外进行初始化 <code>int Student::aliveCount = 0;</code>，它是所有对象共享的计数器。</li>
+</ul><h3>手算检查</h3><p>输入 <code>Li 88</code> 时，三次 print 都发生在三个对象创建完毕后，所以每次显示存活数 3。离开 if 块时依次析构 s3、s2、s1，剩余数为 2、1、0。</p><div class="self"><span>对照后自评</span><button data-rate="ok">已掌握</button><button data-rate="retry">再练一次</button></div><a class="related" href="#note-10">相关要点 · 4.3 静态成员 static ↗</a></div></details></article></section>
+<section id="oop" aria-label="面向对象四题" hidden><article class="card" id="q22" data-kind="program" data-key="">
+<div class="meta"><span>编程</span><b>面向对象 · 01</b><em class="state"></em></div><h2>Rectangle 三类构造函数</h2>
+<div class="prose prompt"><p>定义矩形类 <code>Rectangle</code>，私有成员为 <code>double width</code>、<code>double height</code>。给出三种构造函数：默认构造、带参构造、拷贝构造。成员函数 <code>void printInfo() const</code> 按 <code>width=宽,height=高</code> 格式输出，保留两位小数。</p>
+<p>在 <code>main</code> 中读入两个实数 <code>w</code>、<code>h</code>，依次用三种构造函数创建对象 <code>r1</code>、<code>r2</code>、<code>r3</code>，调用 <code>printInfo()</code> 输出。</p>
+<p><strong>验证样例</strong></p>
+<pre><code>输入：3 4
+输出：
+width=1.00,height=1.00
+width=3.00,height=4.00
+width=3.00,height=4.00
+</code></pre></div><label class="entry" for="entry-q22">写下你的代码或解题思路</label><textarea id="entry-q22" spellcheck="false" rows="4"></textarea><div class="actions"><button class="check">对照参考解答</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考实现</h3><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+class Rectangle {
+private:
+    double width;
+    double height;
+
+public:
+    // 1. 默认构造函数：无参数，宽和高默认为 1.0（对应样例输出第一行）
+    Rectangle() : width(1.0), height(1.0) {}
+
+    // 2. 带参构造函数：用传入的两个实数初始化宽和高
+    Rectangle(double w, double h) : width(w), height(h) {}
+
+    // 3. 拷贝构造函数：用同类的另一个对象初始化新对象
+    //    参数必须是常引用 const Rectangle&amp;，避免复制和无限递归
+    Rectangle(const Rectangle&amp; other) : width(other.width), height(other.height) {}
+
+    // 以下打印函数已给出，不需要改动
+    void printInfo() const {
+        cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+        cout &lt;&lt; &quot;width=&quot; &lt;&lt; width &lt;&lt; &quot;,height=&quot; &lt;&lt; height &lt;&lt; endl;
+    }
+};
+
+int main() {
+    double w, h;
+    cin &gt;&gt; w &gt;&gt; h;
+
+    Rectangle r1;       // 默认构造：width=1.0, height=1.0
+    Rectangle r2(w, h); // 带参构造：width=w, height=h
+    Rectangle r3(r2);   // 拷贝构造：复制 r2 的宽和高
+
+    r1.printInfo();
+    r2.printInfo();
+    r3.printInfo();
+
+    return 0;
+}
+</code></pre><h3>知识点解析</h3><ul>
+<li><strong>构造函数三铁律</strong>：函数名与类名完全相同、不写返回值类型（连 <code>void</code> 都不行）、对象创建时自动调用一次。</li>
+<li><strong>三者共存靠重载</strong>：参数列表不同，编译器按实参形式自动选择——无参数走默认，两个数字走带参，塞一个对象进去走拷贝。</li>
+<li><strong>初始化列表</strong>：<code>: width(w), height(h)</code> 是 C++ 初始化成员的标准写法，比在函数体里写 <code>width = w;</code> 更规范。</li>
+<li><strong>本题推荐的拷贝构造参数是 <code>const Rectangle&amp;</code></strong>：<code>&amp;</code> 是引用，避免复制对象导致无限递归；<code>const</code> 承诺不修改原对象，这样传临时对象也能进来。</li>
+<li><strong>默认值为 1.0 的依据</strong>：样例输出第一行是 <code>1.00</code>，据此推断，题目未明说。</li>
+</ul><h3>常见失误</h3><p>曾把带参构造写成 <code>Rectangle():width(double w,double h):width(w),height(h){}</code> —— 参数写进了初始化列表的 <code>width()</code> 里，构造函数名仍是空的 <code>Rectangle()</code>，与默认构造重名，编译器报 <code>ISO C++ forbids declaration of &#39;Rectangle&#39; with no type</code>。</p>
+<p>正确结构固定为：</p>
+<pre><code>Rectangle  ( 参数列表 )  :  初始化列表  { }
+   ↑           ↑              ↑
+ 类名      参数放这里    冒号 + 成员(值)
+</code></pre><h3>自查</h3><p>同类型的非 const 左值引用也能作为拷贝构造函数的参数，但不能绑定 const 对象。按值接收同类对象不构成合法拷贝构造声明。</p><div class="self"><span>对照后自评</span><button data-rate="ok">已掌握</button><button data-rate="retry">再练一次</button></div><a class="related" href="#note-6">相关要点 · 3.2 构造函数与析构函数 Constructors &amp; Destructors ↗</a></div></details></article><article class="card" id="q23" data-kind="program" data-key="">
+<div class="meta"><span>编程</span><b>面向对象 · 02</b><em class="state"></em></div><h2>Student 继承 Person</h2>
+<div class="prose prompt"><p>基类 <code>Person</code> 已给出，含 <code>protected</code> 的 <code>name</code>、<code>age</code>，构造函数 <code>Person(string n, int a)</code>，方法 <code>introduce()</code> 输出 <code>Name: 姓名, Age: 年龄</code>。</p>
+<p>定义派生类 <code>Student</code> 公有继承 <code>Person</code>：新增私有成员 <code>specialty</code>（专业）、<code>score</code>（成绩）；构造函数用初始化列表调用基类构造并初始化自己的成员；重写 <code>introduce()</code>，先输出基类信息，再输出专业和成绩。</p>
+<p><strong>验证样例</strong></p>
+<pre><code>输入：Tom 20 CS 88.5
+输出：
+Name: Tom, Age: 20
+Name: Tom, Age: 20, Major: CS, Score: 88.50
+</code></pre></div><label class="entry" for="entry-q23">写下你的代码或解题思路</label><textarea id="entry-q23" spellcheck="false" rows="4"></textarea><div class="actions"><button class="check">对照参考解答</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考实现</h3><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+// 基类 Person（已给出，不需要改动）
+class Person {
+protected:
+    string name;
+    int age;
+
+public:
+    Person(string n, int a) : name(n), age(a) {}
+
+    void introduce() const {
+        cout &lt;&lt; &quot;Name: &quot; &lt;&lt; name &lt;&lt; &quot;, Age: &quot; &lt;&lt; age;
+    }
+};
+
+// 派生类 Student：公有继承 Person
+class Student : public Person {
+private:
+    string specialty;
+    double score;
+
+public:
+    // 初始化列表先调用基类构造初始化 name、age，再初始化自己的成员
+    Student(string n, int a, string sp, double s)
+        : Person(n, a), specialty(sp), score(s) {}
+
+    void introduce() const {
+        // 必须加 Person:: 限定符，否则调用的是自己，会无限递归
+        Person::introduce();
+        cout &lt;&lt; &quot;, Major: &quot; &lt;&lt; specialty &lt;&lt; &quot;, Score: &quot; &lt;&lt; score;
+    }
+};
+
+int main() {
+    string name, specialty;
+    int age;
+    double score;
+    cin &gt;&gt; name &gt;&gt; age &gt;&gt; specialty &gt;&gt; score;
+
+    Person p(name, age);
+    Student s(name, age, specialty, score);
+
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    p.introduce();
+    cout &lt;&lt; endl;
+    s.introduce();
+    cout &lt;&lt; endl;
+
+    return 0;
+}
+</code></pre><h3>知识点解析</h3><ul>
+<li><strong>继承写法</strong>：<code>class Student : public Person</code>，冒号和 <code>public</code> 都不能漏；不写 <code>public</code> 默认是私有继承，外部访问不到基类方法。</li>
+<li><strong>构造顺序</strong>：初始化列表建议按实际构造顺序书写。基类先于派生类成员构造，成员之间按声明顺序构造。对象构造顺序永远是基类先、派生类后。</li>
+<li><strong>最关键的一行 —— <code>Person::introduce()</code></strong>：派生类定义了同名方法后，基类版本被隐藏。直接写 <code>introduce()</code> 调用的是自己，会无限递归直到栈溢出。必须加 <code>Person::</code> 作用域限定符显式调用基类那一份。</li>
+<li><strong>输出拼接</strong>：基类 <code>introduce()</code> 结尾没有换行，派生类直接 <code>cout &lt;&lt; &quot;, Major: ...&quot;</code> 正好拼成一行。</li>
+</ul><h3>常见失误</h3><p>这道题手敲时连续出现四处错误，全部与知识点无关：</p>
+<table>
+<thead>
+<tr>
+<th>错误</th>
+<th>报错 / 现象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>student(...)</code> 小写</td>
+<td><code>ISO C++ forbids declaration of &#39;student&#39; with no type</code></td>
+</tr>
+<tr>
+<td><code>void introduce const{</code> 漏 <code>()</code></td>
+<td><code>variable or field &#39;introduce&#39; declared void</code></td>
+</tr>
+<tr>
+<td><code>cont</code> / <code>socre</code> 拼错</td>
+<td><code>was not declared in this scope</code></td>
+</tr>
+<tr>
+<td><code>&quot;,Score:&quot;</code> 逗号后少空格</td>
+<td>能编译，但输出格式与样例不符</td>
+</tr>
+</tbody></table><h3>自查</h3><p>本例基类 introduce 未声明 virtual，派生类的同名函数是隐藏。通过 Person&amp; 调用时会执行基类版本。</p><div class="self"><span>对照后自评</span><button data-rate="ok">已掌握</button><button data-rate="retry">再练一次</button></div><a class="related" href="#note-16">相关要点 · 6.1 继承 Inheritance ↗</a></div></details></article><article class="card" id="q24" data-kind="program" data-key="">
+<div class="meta"><span>编程</span><b>面向对象 · 03</b><em class="state"></em></div><h2>Complex 复数运算符重载</h2>
+<div class="prose prompt"><p>复数类 <code>Complex</code> 含私有 <code>real</code>、<code>imag</code>，已有构造函数与 <code>print()</code>。重载 <code>+</code>、<code>-</code>，分别返回实部与实部、虚部与虚部相加减的结果。<code>main</code> 已给出。</p>
+<p><strong>验证样例</strong></p>
+<pre><code>输入：4 2 1 -3
+输出：
+Sum: (5.00, -1.00)
+Diff: (3.00, 5.00)
+</code></pre></div><label class="entry" for="entry-q24">写下你的代码或解题思路</label><textarea id="entry-q24" spellcheck="false" rows="4"></textarea><div class="actions"><button class="check">对照参考解答</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考实现</h3><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+
+// 复数类
+class Complex {
+private:
+    double real;  // 实部
+    double imag;  // 虚部
+
+public:
+    Complex(double r = 0, double i = 0) : real(r), imag(i) {}
+
+    // 重载加号：实部与实部相加，虚部与虚部相加
+    Complex operator+(const Complex&amp; other) const {
+        return Complex(real + other.real, imag + other.imag);
+    }
+
+    // 重载减号：实部与实部相减，虚部与虚部相减
+    Complex operator-(const Complex&amp; other) const {
+        return Complex(real - other.real, imag - other.imag);
+    }
+
+    void print() const {
+        cout &lt;&lt; &quot;(&quot; &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; real &lt;&lt; &quot;, &quot; &lt;&lt; imag &lt;&lt; &quot;)&quot;;
+    }
+};
+
+int main() {
+    double a, b, c, d;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c &gt;&gt; d;
+
+    Complex z1(a, b);
+    Complex z2(c, d);
+
+    Complex sum = z1 + z2;
+    Complex diff = z1 - z2;
+
+    cout &lt;&lt; &quot;Sum: &quot;;
+    sum.print();
+    cout &lt;&lt; endl;
+
+    cout &lt;&lt; &quot;Diff: &quot;;
+    diff.print();
+    cout &lt;&lt; endl;
+
+    return 0;
+}
+</code></pre><h3>知识点解析</h3><ul>
+<li><strong>运算符本质是函数</strong>：<code>z1 + z2</code> 被编译器翻译成 <code>z1.operator+(z2)</code>，左操作数是当前对象 <code>*this</code>，右操作数是参数。</li>
+<li><strong>函数名</strong>：<code>operator</code> 加运算符，<code>operator</code> 是关键字，<code>operator+</code> 和 <code>operator +</code> 都合法。</li>
+<li><strong>参数用 <code>const Complex&amp;</code></strong>：引用避免复制整个对象，<code>const</code> 保证不修改右操作数；加减不改变当前对象，所以函数末尾也加 <code>const</code>。</li>
+<li><strong>返回新对象</strong>：运算符不改变原来的两个数，而是生成第三个对象，直接用已有构造函数 <code>Complex(r, i)</code> 构造返回。</li>
+</ul><h3>常见失误</h3><p><code>operator</code>、<code>const</code>、<code>Complex</code> 三个词任何一个拼错都会编译失败，手敲时务必核对。</p><h3>自查</h3><p>先手算虚部。对样例而言 2 + (−3) = −1，而 2 − (−3) = 5。返回新对象后，两个原操作数的值保持不变。</p><div class="self"><span>对照后自评</span><button data-rate="ok">已掌握</button><button data-rate="retry">再练一次</button></div><a class="related" href="#note-12">相关要点 · 5.2 二元运算符与一元运算符重载 ↗</a></div></details></article><article class="card" id="q25" data-kind="program" data-key="">
+<div class="meta"><span>编程</span><b>面向对象 · 04</b><em class="state"></em></div><h2>Shape 虚函数与多态</h2>
+<div class="prose prompt"><p>基类 <code>Shape</code> 声明虚函数 <code>area()</code> 返回面积。定义 <code>Circle</code> 公有继承 <code>Shape</code>，私有半径 <code>r</code>，重写 <code>area()</code> 返回 π·r²。定义 <code>Rectangle</code> 公有继承 <code>Shape</code>，私有宽 <code>w</code>、高 <code>h</code>，重写 <code>area()</code> 返回 w·h。</p>
+<p><code>main</code> 用 <code>Shape* shapes[2]</code> 存放两个对象指针，循环调用 <code>shapes[i]-&gt;area()</code> 输出。</p>
+<p><strong>验证样例</strong></p>
+<pre><code>输入：2 3 4
+输出：
+12.57
+12.00
+</code></pre></div><label class="entry" for="entry-q25">写下你的代码或解题思路</label><textarea id="entry-q25" spellcheck="false" rows="4"></textarea><div class="actions"><button class="check">对照参考解答</button><output aria-live="polite"></output></div>
+<details class="solution"><summary>参考答案与知识点</summary><div class="prose solved"><h3>参考实现</h3><pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;iomanip&gt;
+#include &lt;cmath&gt;
+using namespace std;
+
+// 基类：形状
+class Shape {
+public:
+    // 虚函数：派生类可以重写它，通过基类指针调用时实现多态
+    virtual double area() const { return 0; }
+};
+
+// 圆类：公有继承 Shape
+class Circle : public Shape {
+private:
+    double r;  // 半径
+
+public:
+    Circle(double radius) : r(radius) {}
+
+    double area() const override {
+        const double PI = acos(-1.0);
+        return PI * r * r;
+    }
+};
+
+// 矩形类：公有继承 Shape
+class Rectangle : public Shape {
+private:
+    double w, h;  // 宽、高
+
+public:
+    Rectangle(double width, double height) : w(width), h(height) {}
+
+    double area() const override {
+        return w * h;
+    }
+};
+
+int main() {
+    double r, w, h;
+    cin &gt;&gt; r &gt;&gt; w &gt;&gt; h;
+
+    Shape* shapes[2];
+    shapes[0] = new Circle(r);
+    shapes[1] = new Rectangle(w, h);
+
+    cout &lt;&lt; fixed &lt;&lt; setprecision(2);
+    for (int i = 0; i &lt; 2; i++) {
+        cout &lt;&lt; shapes[i]-&gt;area() &lt;&lt; endl;
+    }
+
+    return 0;
+}
+</code></pre><h3>知识点解析</h3><ul>
+<li><strong><code>virtual</code> 是多态的开关</strong>：基类函数加了它，派生类的同名函数才能覆盖；没加的话，通过 <code>Shape*</code> 调用的永远是基类版本（返回 0）。</li>
+<li><strong>重写的三要素必须完全一致</strong>：函数名 <code>area</code>、参数列表（空）、末尾的 <code>const</code>。少一个 <code>const</code> 就不算重写，只是隐藏，多态失效。</li>
+<li><strong><code>override</code> 建议加上</strong>：不是必须的，但写了之后如果签名有误，编译器会直接报错提醒，能有效避开上一项。</li>
+<li><strong>π 用 <code>acos(-1.0)</code></strong>：题目已包含 <code>&lt;cmath&gt;</code>，这样取到高精度 π，保证保留两位小数时四舍五入正确；写 <code>3.14</code> 精度不够可能出错。</li>
+</ul><h3>常见失误</h3><table>
+<thead>
+<tr>
+<th>错误</th>
+<th>报错</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>中文输入法打出全角冒号 <code>：</code></td>
+<td><code>stray &#39;\357&#39; &#39;\274&#39; &#39;\232&#39;</code></td>
+</tr>
+<tr>
+<td>中文输入法打出全角分号 <code>；</code></td>
+<td><code>stray &#39;\357&#39; &#39;\274&#39; &#39;\233&#39;</code></td>
+</tr>
+<tr>
+<td>基类写成 <code>virtual double area()</code>（漏 <code>const</code>）</td>
+<td><code>&#39;double Circle::area() const&#39; marked &#39;override&#39;, but does not override</code></td>
+</tr>
+<tr>
+<td>类结尾只写 <code>}</code> 漏了 <code>;</code></td>
+<td><code>expected &#39;;&#39; after class definition</code></td>
+</tr>
+</tbody></table><h3>自查</h3><p>原例用 new 创建对象后没有释放。这个题目可用栈对象：Circle c(r); Rectangle rect(w,h); Shape* shapes[] = {&amp;c, &amp;rect}; 保持同样的动态分派。若用基类指针 delete，则应为基类提供虚析构函数。</p><div class="self"><span>对照后自评</span><button data-rate="ok">已掌握</button><button data-rate="retry">再练一次</button></div><a class="related" href="#note-17">相关要点 · 6.2 多态与虚函数 Polymorphism ↗</a></div></details></article><details class="appendix"><summary>通用易错清单与四题索引</summary><div class="prose"><p>把四道题里反复出现的问题集中列出，提交前逐条对照：</p>
+<p><strong>一、半角符号（最高频）</strong></p>
+<p>中文输入法下写代码，以下符号必须是英文半角：</p>
+<pre><code>冒号 :    分号 ;    括号 () {} []    引号 &quot;    尖括号 &lt;&gt;
+</code></pre>
+<p>全角字符在编辑器里肉眼几乎看不出差别，但编译器报 <code>stray &#39;\xxx&#39;</code> 八成就是它。报错里的 <code>\357\274\232</code> 是全角冒号，<code>\357\274\233</code> 是全角分号。</p>
+<p><strong>二、大小写敏感</strong></p>
+<p><code>Student</code> ≠ <code>student</code>，<code>cout</code> ≠ <code>cont</code>。构造函数名必须和类名完全一致。</p>
+<p><strong>三、括号与分号</strong></p>
+<ul>
+<li>函数声明必须有参数列表，哪怕为空：<code>introduce() const</code>，不能写成 <code>introduce const</code>。</li>
+<li><strong>类定义结尾必须有分号</strong>：<code>};</code>，不是 <code>}</code>。</li>
+<li>初始化列表只有一个冒号，参数写在类名后的括号内：<code>Rectangle(double w, double h) : width(w), height(h) {}</code>。</li>
+</ul>
+<p><strong>四、重写的签名一致性</strong></p>
+<p>基类与派生类的函数名、参数列表、返回类型、<code>const</code> 修饰必须完全一致。给派生类函数加 <code>override</code>，让编译器帮你检查。</p>
+<p><strong>五、最省事的做法</strong></p>
+<p>与其反复手敲反复踩坑，不如直接从本文的完整代码里整段复制——所有代码都经过编译和样例实跑验证，不会带全角字符，也不会拼错关键字。</p><h3>知识点索引</h3><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>核心概念</th>
+<th>对应源文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>构造函数重载、初始化列表、拷贝构造</td>
+<td><code>rectangle_constructor.cpp</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>公有继承、基类构造调用、同名方法隐藏</td>
+<td><code>student_inheritance.cpp</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>运算符重载、<code>operator</code> 语法、引用参数</td>
+<td><code>complex_operators.cpp</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>虚函数、<code>override</code>、运行时多态</td>
+<td><code>shape_polymorphism.cpp</code></td>
+</tr>
+</tbody></table></div></details></section>
+<section id="notes" aria-label="C++ 要点" hidden><div class="tools"><select id="jump" aria-label="跳转知识点章节"><option value="">按目录跳转</option><option value="note-1">1. 面向对象三大特性</option><option value="note-2">2.1 程序结构 Program Structure</option><option value="note-3">2.2 函数 Functions</option><option value="note-4">2.3 引用 References</option><option value="note-5">3.1 类 Class</option><option value="note-6">3.2 构造函数与析构函数 Constructors &amp; Destructors</option><option value="note-7">3.3 友元函数与友元类 Friend</option><option value="note-8">4.1 常对象与常成员函数 const</option><option value="note-9">4.2 对象指针与 this 指针</option><option value="note-10">4.3 静态成员 static</option><option value="note-11">5.1 运算符重载入门</option><option value="note-12">5.2 二元运算符与一元运算符重载</option><option value="note-13">5.3 赋值运算符 operator=</option><option value="note-14">5.4 特殊运算符重载</option><option value="note-15">5.5 类型转换运算符重载</option><option value="note-16">6.1 继承 Inheritance</option><option value="note-17">6.2 多态与虚函数 Polymorphism</option><option value="note-18">6.3 模板 template</option><option value="note-19">6.4 输入输出格式控制（ios 成员函数）</option></select><input type="search" id="note-search" aria-label="检索要点章节" placeholder="搜索含关键词的章节"></div><p class="reader-intro">按原文顺序阅读，黄色标记沿用 Word 中的重点。</p><p id="note-count" class="counter" role="status"></p><section class="note-section" id="note-1"><h2><strong>1. 面向对象三大特性</strong></h2><p><a href="https://blog.csdn.net/m0_73794536/article/details/149501861" rel="noreferrer" target="_blank">一文搞懂面向对象的三大特性_面向对象三大核心-CSDN博客</a></p></section><section class="note-section" id="note-2"><h2><strong>2.1 程序结构 Program Structure</strong></h2><p><strong>1. </strong><strong>变量与赋值</strong></p><p class="bullet">变量使用前必须声明，指定数据类型与变量名；支持合并声明。</p><p class="bullet">赋值=，区分左值 lvalue（可被赋值）、右值 rvalue。</p><p class="bullet">初始化三种方式：直接赋值初始化、函数式初始化int i(2002)。</p><p class="bullet">复合赋值运算符：+=、-=、*=、/=、%=。</p><p class="bullet"><strong>自动类型转换</strong>：赋值时右侧类型转换为左侧变量类型；低精度转高精度安全，高精度转低精度丢失数据；char 与 int 可通过 ASCII 码转换。</p><p><strong>2. </strong><mark><strong>输入输出流（stream）</strong></mark></p><p class="bullet"><mark>C++ 标准流头文件</mark><mark>&lt;iostream&gt;</mark><mark>，需要</mark><mark>using namespace std;</mark><mark>。</mark></p><p class="bullet"><mark>cin</mark><mark>键盘输入、</mark><mark>cout</mark><mark>屏幕输出、</mark><mark>cerr</mark><mark>标准错误输出；</mark><mark>endl</mark><mark>换行并刷新缓冲区。</mark></p><p class="bullet"><mark>&gt;&gt;</mark><mark>提取运算符、</mark><mark>&lt;&lt;</mark><mark>插入运算符。</mark></p><p><strong>3. </strong><strong>控制流</strong></p><p class="bullet">分支：if-else二分支；else-if多分支；switch多分支，case 需要break防止穿透。</p><p class="bullet">循环：while先判断后执行；do-while先执行后判断；for(初始化;条件;步进)，for(;;)代表无限循环。</p><p class="bullet">break终止当前循环 / switch；continue跳过本次循环剩余语句，直接进入下一轮迭代。</p><p><strong>4. </strong><strong>数据类型与表达式</strong></p><p class="bullet">基础内置类型：bool、char、short、int、long、float、double，含 unsigned 无符号变体，掌握取值范围。</p><p class="bullet">结构化数据类型</p><p class="bullet"><strong>数组 array</strong>：同类型元素有序集合，下标从 0 开始；一维数组可省略第一维，二维数组第二维不可省略；二维数组行优先存储。</p><p class="bullet"><strong>结构体 struct</strong>：组合不同类型成员，每个成员拥有独立内存；存在<strong>内存对齐 padding</strong>，总大小 = 成员总和 + 填充字节。</p><p class="bullet">运算符</p><p class="bullet">算术：+ - * / %，<strong>% 仅支持整数操作数</strong>；自增自减++/--区分前缀、后缀。</p><p class="bullet">关系运算符：&gt; &lt; &gt;= &lt;= == !=，结果为 bool 值 true/false。</p><p class="bullet">逻辑运算符：&amp;&amp; || !，存在短路求值。</p><p class="bullet">优先级：一元运算符 &gt; 乘性 (* / %) &gt; 加性 (+ -) &gt; 关系 &gt; &amp;&amp; &gt; ||。</p></section><section class="note-section" id="note-3"><h2><strong>2.2 函数 Functions</strong></h2><p><strong>1. </strong><strong>函数基础</strong></p><p class="bullet">函数是完成特定任务的独立代码块；分为库函数、用户自定义函数。</p><p class="bullet">语法：返回类型 函数名 (形参列表) {函数体；return 返回值；}；void代表无返回值。</p><p class="bullet">main 函数是程序唯一入口，只能由操作系统调用。</p><p class="bullet">函数调用：实参与形参个数、顺序、类型需要匹配；局部变量在函数结束后释放。</p><p><strong>2. </strong><strong>递归 recursion</strong></p><p class="bullet">直接递归：函数内部调用自身；间接递归：多个函数互相调用。</p><p class="bullet"><strong>递归两大必要条件</strong>：① 终止条件（base case）；② 每次调用问题规模向终止条件收缩，否则栈溢出。</p><p><strong>3. </strong><mark><strong>引用参数（传引用）</strong></mark></p><p class="bullet"><mark>引用是变量的别名，形参使用</mark><mark>&amp;</mark><mark>；传引用函数内部直接操作实参本体，可以修改实参。</mark></p><p class="bullet"><mark>和值传递对比：值传递拷贝副本，函数内修改不会影响外部实参。</mark></p><p>参考：<a href="https://www.bilibili.com/video/BV1qwtH6bE2u/" rel="noreferrer" target="_blank">www.bilibili.com（函数讲解视频）</a></p><p><strong>4. </strong><mark><strong>函数重载 function overloading</strong></mark></p><p class="bullet"><mark>同一个作用域多个函数同名，</mark><mark><strong>参数列表（参数个数 / 类型）必须不同</strong></mark><mark>。</mark></p><p class="bullet"><mark>返回值不同不能作为重载区分依据；编译器根据实参完成重载解析，自动匹配对应版本。</mark></p></section><section class="note-section" id="note-4"><h2><strong>2.3 引用 References</strong></h2><p><strong>引用的 4 条核心规则</strong></p><p><strong>1. </strong>定义时<strong>必须初始化</strong>，绑定到已经存在的变量，不能定义空引用。</p><p><strong>2. </strong>绑定后<strong>不能重新绑定</strong>其他变量，赋值只是修改变量的值，不是改变引用指向。</p><p><strong>3. </strong>不存在 NULL 引用，和指针重要区别。</p><p><strong>4. </strong>对引用做的全部操作等价于操作原变量，二者共享内存。</p><p class="bullet">引用参数：常用于交换变量、修改外部实参。</p><p class="bullet"><strong>引用作为返回值</strong>：返回的可以作为左值被赋值；禁止返回局部变量的引用，可返回全局变量、引用参数的引用。</p><p class="bullet">拓展：指针的引用int *&amp;p2 = p1，代表指针变量的别名。</p><p>参考：<a href="http://home.ustc.edu.cn/~zy18803425504/C++/C++1.html" rel="noreferrer" target="_blank">C++基础（中科大课件）</a></p></section><section class="note-section" id="note-5"><h2><strong>3.1 类 Class</strong></h2><h3><strong>3.1.1 类与对象的概念</strong></h3><p><strong>1. </strong><strong>类（class）</strong>：是创建对象的蓝图、模板，定义一类事物共有的<strong>数据成员（属性）</strong>和<strong>成员函数（行为）</strong>，属于<strong>用户自定义数据类型</strong>。</p><p><strong>2. </strong><strong>对象（实例 object/instance）</strong>：根据类实例化出来的具体变量。</p><p>类比关系：<strong>类之于对象 = 数据类型之于变量</strong>；一个类可以实例化多个对象，各个对象拥有独立的数据成员。</p><p><strong>3. </strong>class 类定义末尾<strong>必须带分号</strong>;。</p><h3><strong>3.1.2 类的两种成员</strong></h3><p class="bullet"><strong>数据成员</strong>：保存对象状态、属性的变量。</p><p class="bullet"><strong>成员函数</strong>：描述对象行为操作的函数。</p><h3><mark><strong>3.1.3 三种访问控制权限（封装核心）</strong></mark></h3><div class="table-scroll"><table><tr><th><strong>访问修饰符</strong></th><th><strong>访问范围</strong></th><th><strong>使用场景</strong></th></tr><tr><td>public 公有的</td><td>所有外部函数均可访问</td><td>对外的公共接口（成员函数）</td></tr><tr><td>private 私有的</td><td>仅本类的成员函数可以访问</td><td>数据成员，实现信息隐藏</td></tr><tr><td>protected 保护的</td><td>本类 + 派生类（子类）可访问</td><td>用于继承场景</td></tr></table></div><p><mark><strong>重点：</strong></mark><mark>class</mark><mark>默认访问权限是</mark><mark>private</mark><mark>；</mark><mark>struct</mark><mark>默认是</mark><mark>public</mark><mark>。 </mark><mark><strong>封装思想</strong></mark><mark>：把数据设置为 private 隐藏内部细节，通过 public 成员函数提供受控访问接口。</mark></p><h3><strong>3.1.4 成员函数定义方式</strong></h3><p><strong>1. </strong><strong>类内定义</strong>：函数体写在类体内，<strong>自动成为内联函数 inline</strong>。</p><p><strong>2. </strong><strong>类内声明、类外定义</strong>：类中只写函数原型，外部用<strong>作用域解析符</strong>类名::指明所属类。</p><p>void Point::setX(int xCoord){ x = xCoord; }</p><p><strong>3. </strong><mark><strong>内联函数 inline</strong></mark><mark>：建议编译器调用处直接展开函数体，消除函数调用开销；只是建议，编译器可拒绝内联。类内定义的成员函数隐式 inline；类外定义需要手动加</mark><mark>inline</mark><mark>关键字。</mark></p><p>参考：<a href="https://blog.csdn.net/2503_92261635/article/details/158811570" rel="noreferrer" target="_blank">C++ 入门之 inline（CSDN）</a></p><h3><strong>3.1.5 类作用域</strong></h3><p><strong>1. </strong>类内部的名字属于该类的作用域；类内直接使用成员名；类外不能直接访问私有成员。</p><p><strong>2. </strong><mark>访问成员语法：</mark></p><p class="bullet"><mark>普通对象：</mark><mark>.</mark><mark>点运算符 </mark><mark>obj.getX()</mark></p><p class="bullet"><mark>对象指针：</mark><mark>-&gt;</mark><mark>箭头运算符 </mark><mark>ptr-&gt;getX()</mark></p><p><strong>3. </strong>不同类即使成员完全一样，也是不同类型，对象不能互相赋值。</p></section><section class="note-section" id="note-6"><h2><strong>3.2 构造函数与析构函数 Constructors &amp; Destructors</strong></h2><h3><mark><strong>3.2.1 构造函数 Constructor</strong></mark></h3><p class="bullet"><mark><strong>特点：① 函数名</strong></mark><mark><strong>和类名完全相同</strong></mark><mark>；②</mark><mark><strong>没有返回值（不能写 void）</strong></mark><mark>；③</mark><mark><strong>创建对象时自动调用</strong></mark><mark>；④ 支持重载。</mark></p><p class="bullet">作用：初始化对象的数据成员，分配资源。</p><p><strong>1. </strong><strong>默认构造函数</strong>：无参数的构造函数；如果自己不写，编译器会生成合成默认构造。</p><p><strong>2. </strong><strong>带参构造函数</strong>：接收参数，创建对象同时给成员赋初值。</p><p><strong>3. </strong><mark><strong>初始化列表</strong></mark></p><p class="bullet"><mark>语法：构造函数参数后，冒号</mark><mark>:</mark><mark>引出，</mark><mark>成员(初值)</mark><mark>，多个成员逗号分隔。</mark></p><p>Line::Line(double len):length(len){}</p><h3><strong>3.2.2 拷贝构造函数 Copy Constructor</strong></h3><p><strong>1. </strong>语法格式：类名(const 类名&amp; 对象)，参数必须是同类的 const 引用。</p><p><strong>2. </strong><strong>三种自动调用场景</strong> ① 使用已有对象初始化新对象；② 对象按<strong>值传递</strong>给函数形参；③ 函数按值返回对象。</p><p><strong>3. </strong><strong>浅拷贝 vs 深拷贝</strong></p><p class="bullet"><mark><strong>浅拷贝</strong></mark><mark>：编译器合成的默认拷贝构造，只复制指针地址，不复制指针指向堆内存。风险：多个对象指针指向同一块堆内存；析构会发生</mark><mark><strong>double free 重复释放内存</strong></mark><mark>，程序崩溃；修改一个对象会影响另一个。</mark></p><p class="bullet"><mark><strong>深拷贝</strong></mark><mark>：类存在指针成员指向堆内存时必须手动实现；拷贝时</mark><mark><strong>重新分配新堆内存，复制数据内容</strong></mark><mark>；每个对象拥有独立资源，析构互不干扰。</mark></p><h3><mark><strong>3.2.3 析构函数 Destructor</strong></mark></h3><p><strong>1. </strong><mark>特点：名字</mark><mark>~类名()</mark><mark>；</mark><mark><strong>无返回值、无参数，不能重载</strong></mark><mark>。</mark></p><p><strong>2. </strong><mark>调用时机：对象离开作用域、或者</mark><mark>delete</mark><mark>动态对象时自动调用。</mark></p><p><strong>3. </strong><mark>作用：释放构造中 new 出来的堆内存，清理资源，防止内存泄漏。</mark></p><p>重要：构造中new，析构必须对应delete。</p><h3><strong>3.2.4 构造、析构执行顺序</strong></h3><p class="bullet">构造：按照对象<strong>创建的先后顺序执行</strong>。</p><p class="bullet">析构：<strong>后构造的先析构（后进先出 LIFO）</strong>。局部对象离开作用域立刻触发析构。</p><h3><strong>3.2.5 语法陷阱：最令人头疼的解析</strong></h3><p>Line line(); 不是创建对象，而是<strong>声明一个返回 Line 类型、无参的函数</strong>；创建无参对象直接写 Line line;。</p><p>参考：<a href="https://cloud.tencent.com/developer/article/2461503" rel="noreferrer" target="_blank">腾讯云：最令人头疼的解析</a></p></section><section class="note-section" id="note-7"><h2><mark><strong>3.3 友元函数与友元类 Friend</strong></mark></h2><p><strong>1. </strong><mark><strong>友元函数</strong></mark><mark>：不属于类的成员函数，在类内用</mark><mark>friend</mark><mark>声明；可以访问本类</mark><mark><strong>private、protected 私有保护成员</strong></mark><mark>，一定程度打破封装。</mark></p><p><strong>2. </strong><mark><strong>友元类</strong></mark><mark>：把另一个类整体声明为 friend，则该类全部成员函数都可以访问本类私有成员。</mark></p><p><strong>3. </strong><mark>友元四条核心规则</mark></p><p class="bullet"><mark><strong>不交换</strong></mark><mark>：A 是 B 的友元，B 不会自动成为 A 的友元。</mark></p><p class="bullet"><mark><strong>不传递</strong></mark><mark>：A 友元 B，B 友元 C，A 不会自动成为 C 的友元。</mark></p><p class="bullet"><mark><strong>不继承</strong></mark><mark>：友元关系不会被派生类继承。</mark></p><p class="bullet"><mark>friend 声明写在类内任意访问区（public/private/protected）效果完全一样。</mark></p><p>参考：<a href="https://cloud.tencent.com/developer/article/2410987" rel="noreferrer" target="_blank">腾讯云：友元机制</a></p></section><section class="note-section" id="note-8"><h2><strong>4.1 常对象与常成员函数 const</strong></h2><h3><mark><strong>4.1.1 常对象</strong></mark></h3><p><mark>使用</mark><mark>const</mark><mark>修饰的对象。</mark></p><p><strong>1. </strong><mark>规则</mark></p><p class="bullet"><mark>全部数据成员只读，不可修改；</mark></p><p class="bullet"><mark><strong>只能调用 const 常成员函数</strong></mark><mark>（构造、析构除外），调用非 const 成员函数编译报错；</mark></p><p class="bullet"><mark>定义时必须完成初始化，之后不能赋值修改。</mark></p><h3><strong>4.1.2 常数据成员</strong></h3><p>类内部const修饰的数据成员。</p><p><strong>1. </strong>规则</p><p class="bullet">只能在<strong>构造函数初始化列表</strong>完成初始化，<strong>不能在构造函数体内赋值</strong>；</p><p class="bullet">对象构造完成后，该成员值永久不可修改。</p><h3><strong>4.1.3 mutable 修饰符</strong></h3><p>mutable修饰数据成员：<strong>即使在 const 常成员函数内部，也可以修改该 mutable 成员</strong>。</p><p>使用场景：访问计数器、缓存，对象逻辑只读，但内部记录状态。</p><h3><mark><strong>4.1.4 常成员函数</strong></mark></h3><p>在成员函数的<strong>函数签名末尾写 const</strong>，代表该函数承诺不会修改对象的数据成员；声明和定义两处都必须写 const。</p><p><strong>1. </strong>核心规则</p><p class="bullet">const 成员函数可读全部成员，但<strong>不能修改普通数据成员</strong>（mutable 除外）；</p><p class="bullet">const 成员函数内部<strong>不能调用非 const 成员函数</strong>；</p><p class="bullet">常对象只能调用 const 成员函数；普通对象既可以调用普通成员函数，也可以调用常成员函数；</p><p class="bullet"><strong>const 版本与非 const 版本构成函数重载</strong>：普通对象优先调用非 const 版本；const 对象只能调用 const 版本。</p><p><strong>const 三类用法对比</strong></p><p><strong>1. </strong>常对象const 类名 对象：对象整体只读，仅调用 const 成员函数。</p><p><strong>2. </strong>常数据成员const 类型 变量：对象内成员只读，必须初始化列表赋值。</p><p><strong>3. </strong>常成员函数void fun() const：函数承诺不修改对象状态。</p><p>参考：<a href="https://blog.csdn.net/FantasticOrange/article/details/154781996" rel="noreferrer" target="_blank">C++ 中的常量（const）与可变成员（mutable）详解（CSDN）</a></p></section><section class="note-section" id="note-9"><h2><strong>4.2 对象指针与 this 指针</strong></h2><h3><strong>4.2.1 对象指针</strong></h3><p>存储对象内存首地址的指针变量。</p><p class="bullet">访问成员语法：指针-&gt;成员，等价于(*指针).成员。</p><p>Time t;<br>Time *p = &amp;t;<br>p-&gt;get_time();</p><h3><strong>4.2.2 指向成员的指针</strong></h3><p><strong>1. </strong><strong>指向数据成员的指针</strong>：普通指针可以取 public 数据成员的地址；类数据成员指针存储的是<strong>成员相对于对象起始位置的偏移量 offset</strong>，不是内存绝对地址，需要绑定对象才能访问。</p><p><strong>2. </strong><mark><strong>指向成员函数的指针</strong></mark><mark>：语法格式：</mark><mark>返回值类型 (类名::*指针名)(参数列表)</mark><mark>，和普通函数指针相比多</mark><mark>类名::</mark><mark>；调用格式：</mark><mark>(对象.*成员函数指针)(实参)</mark><mark>。</mark></p><div class="table-scroll"><table><tr><th><strong>指针类型</strong></th><th><strong>存储内容</strong></th><th><strong>调用 / 访问方式</strong></th></tr><tr><td>对象指针</td><td>对象整块内存的首地址</td><td>p-&gt;成员</td></tr><tr><td>数据成员指针</td><td>成员偏移 offset</td><td>obj.*p</td></tr><tr><td>成员函数指针</td><td>函数代码段入口地址</td><td>(obj.*p)()</td></tr></table></div><h3><mark><strong>4.2.3 this 指针</strong></mark></h3><p><strong>1. </strong><mark><strong>概念：</strong></mark><mark><strong>每一个非静态成员函数拥有的隐藏形参</strong></mark><mark>，</mark><mark>ClassName *this</mark><mark>，保存</mark><mark><strong>当前正在调用该成员函数的对象的地址</strong></mark><mark>。</mark></p><p class="bullet">this 是 const 指针，不能修改它的指向；</p><p class="bullet">在<strong>const 常成员函数中，this 的类型为</strong>const ClassName * const；</p><p class="bullet">不手动写this-&gt;，编译器会自动补全。</p><p><strong>2. </strong>this 指针三大用途：① 区分同名参数和成员变量：this-&gt;hour = hour;；② 链式调用：返回return *this;，支持连续链式调用；③ 自赋值判断：if(this == &amp;t) return *this;，防止对象自己赋值给自己。</p><p>注意：<strong>静态成员函数没有 this 指针</strong>。</p><p>参考：<a href="https://cloud.tencent.com/developer/article/2460707" rel="noreferrer" target="_blank">腾讯云：this 指针</a></p></section><section class="note-section" id="note-10"><h2><mark><strong>4.3 静态成员 static</strong></mark></h2><p><mark><strong>静态成员属于</strong></mark><mark><strong>类本身</strong></mark><mark>，不属于任何一个对象，全类共享一份。分为静态数据成员、静态成员函数。</mark></p><h3><mark><strong>4.3.1 静态数据成员</strong></mark></h3><p><strong>1. </strong><mark>两步语法：① 类内部：</mark><mark>static 类型 变量名;</mark><mark><strong> 仅做</strong></mark><mark><strong>声明，不分配内存</strong></mark><mark>；② </mark><mark><strong>类外部（main 函数之前）定义并初始化</strong></mark><mark>：</mark><mark>类型 类名::变量名 = 初值;</mark><mark>，此处分配内存。</mark></p><p><strong>2. </strong><mark>核心特点</mark></p><p class="bullet"><mark><strong>全类只有一份内存，</strong></mark><mark><strong>所有对象共享</strong></mark><mark>，修改一处全部对象可见；</mark></p><p class="bullet"><mark>生命周期和整个程序一致，不随对象创建、销毁分配释放；</mark></p><p class="bullet"><mark>访问方式：</mark><mark>类名::静态成员</mark><mark>（推荐，无需创建对象）；也可以用</mark><mark>对象.静态成员</mark><mark>访问；</mark></p><p class="bullet"><mark>不属于对象，</mark><mark>sizeof(对象)</mark><mark>大小不包含静态数据成员；</mark></p><p class="bullet"><mark><strong>构造函数</strong></mark><mark><strong>不负责初始化静态成员</strong></mark><mark>。</mark></p><p><strong>3. </strong><mark>典型应用场景</mark></p><p class="bullet"><mark>对象计数器：统计一共实例化多少个对象；</mark></p><p class="bullet"><mark>公共共享数据：全班总分、统计量；</mark></p><p class="bullet"><mark>类级常量配置。</mark></p><h3><mark><strong>4.3.2 静态成员函数</strong></mark></h3><p><mark>类内使用</mark><mark>static</mark><mark>修饰的成员函数。</mark></p><p><strong>1. </strong><mark>核心规则</mark></p><p class="bullet"><mark><strong>没有 this 指针</strong></mark><mark>；</mark></p><p class="bullet"><mark><strong>可以直接访问本类</strong></mark><mark><strong>静态数据成员、静态成员函数</strong></mark><mark>；</mark></p><p class="bullet"><mark><strong>不能直接访问普通（非静态）数据成员与普通成员函数</strong></mark><mark>；</mark></p><p><mark><strong>如果要操作普通对象成员，可以把</strong></mark><mark><strong>对象 / 对象引用作为函数参数传入</strong></mark><mark>，通过参数对象间接访问。</mark></p><p><strong>2. </strong><mark>调用方式：① </mark><mark>类名::静态函数()</mark><mark>【最推荐，不需要实例对象】；② 对象.静态函数()；③ 对象指针 -&gt; 静态函数()。</mark></p><p><strong>3. </strong><mark>普通成员函数 vs 静态成员函数对比</mark></p><div class="table-scroll"><table><tr><th><strong></strong></th><th><strong>普通成员函数</strong></th><th><strong>静态成员函数</strong></th></tr><tr><td>this 指针</td><td>有 this，绑定当前对象</td><td>无 this 指针，不绑定对象</td></tr><tr><td>访问权限</td><td>直接访问静态、非静态成员</td><td>仅直接访问静态成员；非静态成员要靠对象参数间接访问</td></tr><tr><td>调用形式</td><td>必须对象 / 对象指针调用</td><td>类名::直接调用，也可对象调用</td></tr></table></div><p>参考：<a href="https://cloud.tencent.com/developer/article/2403820" rel="noreferrer" target="_blank">腾讯云：静态成员</a></p></section><section class="note-section" id="note-11"><h2><strong>5.1 运算符重载入门</strong></h2><h3><strong>概念</strong></h3><p>运算符重载属于<strong>静态多态（编译期多态）</strong>，把运算符看做特殊名称的函数，为自定义类重新定义运算符行为，编译器根据操作数类型、参数匹配对应版本。</p><p>静态多态包含：函数重载、运算符重载；动态多态依靠虚函数实现。</p><h3><mark><strong>运算符重载三条核心规则</strong></mark></h3><p><strong>1. </strong><mark><strong>至少有一个操作数是自定义类型</strong></mark><mark>，不能修改内置类型（如 int+int）原有行为。</mark></p><p><strong>2. </strong><mark><strong>不能创造全新运算符</strong></mark><mark>，只能重载 C++ 已经存在的运算符。</mark></p><p><strong>3. </strong>大部分运算符可重载，有 5 个运算符<strong>禁止重载</strong>。</p><h3><strong>不可重载的 5 个运算符</strong></h3><p>.（成员访问）、.*（成员指针访问）、::（作用域解析）、sizeof（求大小）、?:（三目条件运算符）。</p><h3><strong>可重载运算符分类</strong></h3><p>算术+ - * / % ++ --；位运算&amp; | ^ ~ &lt;&lt; &gt;&gt;；逻辑! &amp;&amp; ||；关系&lt; &gt; &lt;= &gt;= == !=；赋值= += -= *= /=；特殊[] () -&gt; , new delete等。</p><h3><strong>两种重载实现方式：成员函数、友元函数</strong></h3><p><strong>1. </strong><strong>成员运算符函数</strong></p><p class="bullet">属于类的成员，拥有this指针；</p><p class="bullet"><strong>二元运算符只需要 1 个形参</strong>，左操作数由this代表；</p><p class="bullet">适合会<strong>修改自身对象</strong>的运算符：=、+=、-=、[]、()。</p><p class="bullet">调用：c1 + c2等价于c1.operator+(c2)。</p><p><strong>2. </strong><strong>友元运算符函数</strong></p><p class="bullet">不是类成员，<strong>没有 this 指针</strong>，依靠 friend 授权访问私有成员；</p><p class="bullet"><strong>二元运算符需要 2 个显式形参</strong>，左右操作数全部作为参数传入；</p><p class="bullet">适合<strong>生成新对象、不修改原对象</strong>的运算符：+、-、&lt;&lt;、&gt;&gt;。</p><p class="bullet">调用：c1 + c2等价于operator+(c1,c2)。</p><p>选型口诀：修改自己用成员；产生新对象、需要左右操作数对称使用，用友元。</p><p>友元回顾：友元不是成员；无 this；单向、不传递、不继承。</p></section><section class="note-section" id="note-12"><h2><strong>5.2 二元运算符与一元运算符重载</strong></h2><h3><strong>二元运算符（两个操作数，例：+、+=）</strong></h3><p><strong>1. </strong>+=：修改当前对象，重载为<strong>成员函数</strong>，返回*this引用，支持连续链式运算。</p><p><strong>2. </strong>+：生成全新对象，不修改原有对象，重载为<strong>友元函数</strong>。</p><h3><strong>一元运算符（只有一个操作数，例：++、--、负号 -、!）</strong></h3><p><strong>1. </strong><strong>前缀 ++ / --</strong>：先修改对象，再返回自身；成员函数无参数，返回引用Point&amp; operator++()。</p><p><strong>2. </strong><strong>后缀 ++ / --</strong>：<strong>增加 int 占位参数（只做标记，不使用）</strong>；先保存旧副本，修改对象，返回旧副本的值（不是引用）；Point operator++(int)。</p><p>调用p++编译器自动传入 0 给占位 int 参数。</p><p><strong>3. </strong>取负-、逻辑非!这类一元运算符，一般实现为友元函数，参数使用const引用，避免拷贝同时保护原对象不被修改。</p><p>编码习惯：仅读取不修改对象时，参数尽量使用const 类名&amp;。</p></section><section class="note-section" id="note-13"><h2><strong>5.3 赋值运算符 operator=</strong></h2><p><strong>1. </strong>如果程序员不手写，编译器自动生成<strong>默认赋值运算符</strong>，执行<strong>浅拷贝</strong>，逐字节复制成员。</p><p><strong>2. </strong><strong>类含有指针成员指向堆内存时，必须手动重载赋值运算符，实现深拷贝</strong>，否则出现 double-free 重复释放内存崩溃。</p><h3><strong>赋值运算符重载四步标准流程（成员函数，不能用友元）</strong></h3><p>① <strong>自赋值检查</strong>：if(this == &amp;s) return *this;，防止s=s时提前释放自身内存；② <strong>释放对象旧堆内存</strong>；③ <strong>分配新堆内存，复制数据内容</strong>；④ <strong>返回</strong><strong>*this</strong><strong>引用</strong>，支持连续赋值a=b=c。</p><p>注意：new[]数组内存，释放必须配对使用delete[]，不能写delete。</p><h3><strong>浅拷贝 vs 深拷贝</strong></h3><p class="bullet">浅拷贝：仅复制指针地址，多个对象指针指向同一块堆内存；修改互相影响，析构重复释放内存，程序崩溃。</p><p class="bullet">深拷贝：分配独立新堆内存，复制数据内容；各个对象资源相互独立，析构安全。</p><p>参考：<a href="https://cloud.tencent.com/developer/article/2474485" rel="noreferrer" target="_blank">腾讯云：赋值运算符重载</a></p></section><section class="note-section" id="note-14"><h2><strong>5.4 特殊运算符重载</strong></h2><h3><strong>下标运算符 []</strong></h3><p class="bullet"><strong>只能重载为成员函数</strong>；</p><p class="bullet">返回引用char&amp; operator[](int i)，既支持读s[i]，也支持写s[i]=&#x27;A&#x27;。</p><h3><strong>函数调用运算符 ()</strong></h3><p class="bullet"><strong>只能重载为成员函数</strong>；</p><p class="bullet">C++ 唯一允许参数个数任意的运算符，可以重载多个版本；让对象可以像函数一样被调用obj(参数)。</p><h3><strong>流运算符 &lt;&lt; 输出、&gt;&gt; 输入</strong></h3><p class="bullet"><strong>必须重载为友元函数，不能作为成员函数</strong>；原因：cout &lt;&lt; obj左操作数是ostream对象，不是自定义类对象。</p><p class="bullet">函数签名：</p><p>friend ostream&amp; operator&lt;&lt;(ostream&amp; os, const Time&amp; t);<br>friend istream&amp; operator&gt;&gt;(istream&amp; is, Time&amp; t);</p><p class="bullet">返回流引用ostream&amp; / istream&amp;，支持连续输出cout&lt;&lt;t1&lt;&lt;t2。</p></section><section class="note-section" id="note-15"><h2><strong>5.5 类型转换运算符重载</strong></h2><p>operator 目标类型()</p><p><strong>1. </strong>语法特征：<strong>没有返回类型，无函数参数</strong>；函数体内 return 对应目标类型的值。</p><p>operator int(){ return h*3600+m*60+s; }</p><p><strong>2. </strong>作用：实现<strong>自定义类向内置类型自动转换</strong>，如int total = clock;自动调用转换运算符。</p></section><section class="note-section" id="note-16"><h2><mark><strong>6.1 继承 Inheritance</strong></mark></h2><h3><strong>概念</strong></h3><p class="bullet"><mark>基类（父类）与派生类（子类）：在已有类（基类）的基础上派生新类（派生类），自动获得基类的数据成员和成员函数，实现代码复用与功能扩展。</mark></p><p class="bullet"><mark>派生类对象由「基类子对象 + 派生类新增部分」组成；创建对象时先构造基类部分，再构造派生类部分。</mark></p><h3><strong>继承方式与成员访问（public 继承）</strong></h3><p class="bullet"><mark>基类 public 成员：在派生类中保持 public 访问级别。</mark></p><p class="bullet"><mark>基类 protected 成员：在派生类中仍为 protected，派生类可以直接访问。</mark></p><p class="bullet"><mark>基类 private 成员：被继承进派生类对象，但派生类函数不能直接访问，只能通过基类提供的 public / protected 接口访问。</mark></p><h3><strong>派生类构造函数</strong></h3><p class="bullet">派生类构造函数必须在初始化列表中调用基类构造函数，完成基类子对象的初始化。</p><p class="bullet">当基类只提供带参构造、没有默认构造时，派生类必须显式在初始化列表指定调用哪个基类构造。</p><h3><strong>多继承与二义性</strong></h3><p class="bullet">多继承：一个派生类同时继承两个或多个基类，派生类对象包含所有基类的成员。</p><p class="bullet">二义性：多个基类存在同名成员时，直接用「对象.成员」调用会产生二义性，必须用「基类名::成员」指定调用来源。</p></section><section class="note-section" id="note-17"><h2><mark><strong>6.2 多态与虚函数 Polymorphism</strong></mark></h2><h3><strong>静态多态与动态多态</strong></h3><p class="bullet"><mark>静态多态（编译期）：函数重载、运算符重载，编译器在编译阶段确定调用版本。</mark></p><p class="bullet"><mark>动态多态（运行时）：继承 + 虚函数，程序运行时按实际对象类型确定调用版本。</mark></p><h3><strong>虚函数 virtual</strong></h3><p class="bullet"><mark>在类内成员函数声明前加 </mark><mark><strong>virtual</strong></mark><mark> 即虚函数；普通全局函数、静态成员函数不能声明为虚函数。</mark></p><p class="bullet"><mark>通过基类指针或引用调用虚函数时采用动态绑定：运行时根据指针 / 引用实际指向的对象类型，分发到对应版本。</mark></p><h3><strong>重写（覆盖 override）条件</strong></h3><p class="bullet"><mark>派生类重写基类虚函数时，函数名、参数列表、返回类型必须与基类一致；返回类型不同、参数个数不同或函数名不同，都不构成正确重写。</mark></p><p class="bullet"><mark>override 关键字显式标注该函数重写基类虚函数，可以省略不写；写上后若签名不一致，编译器会报错，便于检查。</mark></p><h3><strong>基类指针与派生类对象</strong></h3><p class="bullet">基类指针可以指向派生类对象；通过该指针调用虚函数时，按实际对象类型表现行为。</p><p class="bullet">基类指针只能访问基类中声明过的接口；派生类新增的成员函数（如 Dog::fetch()）不能通过基类指针调用，必须通过对应的派生类对象调用。</p><h3><strong>虚析构函数</strong></h3><p class="bullet">基类应声明虚析构函数 virtual ~基类()，保证通过基类指针销毁派生类对象时，能正确调用派生类析构并沿析构链向上释放资源。</p></section><section class="note-section" id="note-18"><h2><strong>6.3 模板 template</strong></h2><p class="bullet"><mark>函数模板 / 类模板声明：</mark><mark>template &lt;typename T&gt;</mark><mark> 或 </mark><mark>template &lt;class T&gt;</mark><mark>。</mark></p><p class="bullet">在模板参数位置，typename 与 class 两个关键字作用相同，可以互换使用。</p><p class="bullet">模板把类型参数化，同一份代码可用于多种具体类型，编译时按实参类型生成对应版本。</p></section><section class="note-section" id="note-19"><h2><mark><strong>6.4 输入输出格式控制（ios 成员函数）</strong></mark></h2><div class="table-scroll"><table><tr><th><strong>成员函数</strong></th><th><strong>作用</strong></th></tr><tr><td>precision(n)</td><td>设置浮点数输出的小数位数（精度）</td></tr><tr><td>width(n)</td><td>设置下一次输出的字段宽度（占用字符数）</td></tr><tr><td>fill(c)</td><td>设置字段宽度不足时的填充字符</td></tr><tr><td>setf(标志)</td><td>设置指定格式标志</td></tr><tr><td>unsetf(标志)</td><td>清除指定格式标志</td></tr></table></div><p class="bullet">cin &gt;&gt; 变量 默认跳过空格、换行等空白符；执行读取时程序会阻塞，等待用户从键盘输入。</p></section></section>
+</main>
+<script>
+const id=s=>document.getElementById(s),all=(s,root=document)=>Array.from(root.querySelectorAll(s));
+const cards=all('.card'),sections=all('.note-section'),statusName={ok:'已掌握',retry:'待复习'};
+let moduleName='exam',saved={};const key='cpp-final-2026-v1';
+try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(saved))}catch{}}
+function entry(card){return saved[card.id]||(saved[card.id]={})}
+function refreshCard(card){card.querySelector('.state').textContent=statusName[entry(card).status]||''}
+const clean=s=>s.normalize('NFKC').toLowerCase().trim();
+const index=new Map(cards.map(c=>[c,clean(c.textContent)]));
+function filterQuestions(retain=null){
+  if(moduleName==='notes')return;
+  const group=all('.card',id(moduleName)),terms=clean(id('search').value).split(/\s+/).filter(Boolean),f=id('filter').value;
+  let visible=0,done=0;
+  for(const c of group){const st=entry(c).status||'new';if(st==='ok')done++;
+    c.hidden=c!==retain&&!((f==='all'||f===st)&&terms.every(t=>index.get(c).includes(t)));if(!c.hidden)visible++;}
+  id('count').textContent='显示 '+visible+' / '+group.length+' 题　·　已掌握 '+done+' 题';id('empty').hidden=visible!==0;
+}
+function filterNotes(){const terms=clean(id('note-search').value).split(/\s+/).filter(Boolean);let n=0;for(const s of sections){s.hidden=!terms.every(t=>clean(s.textContent).includes(t));if(!s.hidden)n++}id('note-count').textContent=terms.length?'匹配 '+n+' / '+sections.length+' 节':''}
+function route(scroll=true){
+  const target=id(location.hash.slice(1)),dest=target?.closest('.note-section');
+  moduleName=dest||target===id('notes')?'notes':target===id('oop')?'oop':'exam';
+  for(const name of ['exam','oop','notes'])id(name).hidden=name!==moduleName;
+  all('.tabs a').forEach(a=>a.hash==='#'+moduleName?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const notes=moduleName==='notes';id('quiz-tools').hidden=notes;id('count').hidden=notes;id('empty').hidden=true;
+  if(notes){if(dest){id('note-search').value='';id('jump').value=dest.id}filterNotes()}else filterQuestions();
+  if(scroll){if(dest)requestAnimationFrame(()=>dest.scrollIntoView());else window.scrollTo(0,0)}
+}
+for(const card of cards){
+ const e=entry(card),area=card.querySelector('textarea'),detail=card.querySelector('.solution'),out=card.querySelector('output');
+ const radios=all('input[type=radio]',card);
+ function changed(){delete e.status;out.textContent='';detail.open=false;refreshCard(card);save();filterQuestions(card)}
+ if(area){area.value=e.draft||'';area.addEventListener('input',()=>{e.draft=area.value;changed()})}
+ for(const radio of radios){radio.checked=e.choice===radio.value;radio.addEventListener('change',()=>{e.choice=radio.value;changed()})}
+ function grade(st,msg){e.status=st;out.textContent=msg;refreshCard(card);save();filterQuestions(card)}
+ card.querySelector('.check').addEventListener('click',()=>{
+   if(radios.length){const selected=radios.find(r=>r.checked);if(!selected){out.textContent='请先选择一个答案。';return}
+    detail.open=true;const ok=selected.value===card.dataset.key;grade(ok?'ok':'retry',ok?'答对了。':'再看一遍本题解析。');return}
+   if(card.dataset.kind==='output'){if(!area.value.trim()){out.textContent='请先写下三行输出。';area.focus();return}
+    const ok=area.value.trim().split(/\r?\n/).map(s=>s.trim()).join('\n')==='3*4\n12\n20';detail.open=true;grade(ok?'ok':'retry',ok?'三行输出均正确。':'请逐行对照运行结果。');return}
+   detail.open=true;out.textContent='请按题下知识点核对，再标记掌握情况。';detail.scrollIntoView({block:'nearest'});
+ });
+ for(const b of all('[data-rate]',card))b.addEventListener('click',()=>grade(b.dataset.rate,'已记录自评。'));
+ refreshCard(card);
+}
+id('search').addEventListener('input',filterQuestions);id('filter').addEventListener('change',filterQuestions);
+id('conceal').addEventListener('click',()=>all('.solution',id(moduleName)).forEach(d=>d.open=false));
+id('note-search').addEventListener('input',filterNotes);
+id('jump').addEventListener('change',e=>{if(e.target.value){if(location.hash==='#'+e.target.value)route();else location.hash=e.target.value}});
+window.addEventListener('hashchange',()=>route());route(Boolean(location.hash));
+</script></body></html>
